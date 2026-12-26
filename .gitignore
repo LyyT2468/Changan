@@ -1,0 +1,39 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+data/
+*.sqlite*
+*.log
+.preview/
+.DS_Store
+# Sensitive configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+
+# Dependencies and caches
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.wrangler/
+.screenshots/
+
+# Original large assets
+/web/传智杯图片收集/秦腔视频.mp4
+.env
+
+# Nested repository
+/changan/
