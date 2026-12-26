@@ -1,0 +1,8 @@
+Assets: 695; ordinary: 678; split: 3
+/My3DAgent/model-accurate.glb.gz: 28517507 bytes / 2 chunks
+/My3DAgent/model.glb: 59465820 bytes / 3 chunks
+/传智杯图片收集/秦腔视频.mp4: 240553230 bytes / 12 chunks
+Excluded:
+README.md
+v8/models/妯″瀷鏇挎崲璇存槑.md
+v8/models/模型替换说明.md

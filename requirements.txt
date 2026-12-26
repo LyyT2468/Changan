@@ -1,0 +1,2 @@
+# Python 3.10+; runtime uses standard library only.
+# Node.js is optional and used to run the JavaScript regression tests.

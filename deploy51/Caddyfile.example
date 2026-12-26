@@ -1,0 +1,8 @@
+tour.example.com {
+    encode gzip
+    header {
+        Permissions-Policy "camera=(self), microphone=(self), geolocation=(self)"
+        X-Content-Type-Options "nosniff"
+    }
+    reverse_proxy 127.0.0.1:8000
+}
