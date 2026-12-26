@@ -1,0 +1,142 @@
+/* Personal center — a compact Qin-opera scroll, with a live authenticated
+   form and all original account controls. Only this panel is restyled. */
+html body #openPersonalCenter{
+ color:#744533;border:1px solid #c9a879;border-radius:10px;
+ background:linear-gradient(145deg,#fff9ed,#f5e5cb);
+ box-shadow:inset 0 0 0 2px #fff9ed;
+}
+html body #openPersonalCenter:is(:hover,[aria-expanded="true"]){
+ border-color:#a35239;background:#f5dfc3;color:#87372c;
+}
+html body #openPersonalCenter .personal-center-count{
+ border-radius:4px;background:#a04735;color:#fff7e6;
+}
+html body #personalCenterPanel{
+ top:calc(100% + 13px);
+ width:min(418px,calc(100vw - 26px));max-height:calc(100dvh - 93px);
+ isolation:isolate;border:1px solid #bb8c50;border-radius:18px 18px 13px 13px;
+ box-shadow:0 20px 54px #38201040,0 4px 12px #52301620,inset 0 0 0 4px #f4dfb2;
+ color:#4f3927;
+ background:linear-gradient(160deg,#fff9ebf7,#f9edd6f7),url('/xixi-assets/paper.webp');
+ overflow:hidden;
+}
+html body #personalCenterPanel[hidden]{display:none!important}
+html body #personalCenterPanel .personal-center-heading{
+ position:relative;display:flex;align-items:center;flex-shrink:0;
+ min-height:142px;padding:23px 142px 22px 26px;overflow:hidden;
+ border-bottom:3px double #e4bd72;
+ background:linear-gradient(90deg,#461715f2,#69261ef2 44%,#8f3323b3 75%,#501b17b3),url('/v8/competition-art/heritage-scroll.webp') 83% 34%/cover no-repeat;
+}
+#personalCenterPanel .personal-center-heading::before{
+ content:"";position:absolute;inset:5px;border:1px solid #edc8789c;
+ border-radius:11px 11px 3px 3px;pointer-events:none;
+}
+#personalCenterPanel .personal-center-heading-copy{position:relative;z-index:1}
+html body #personalCenterPanel .personal-center-heading strong{
+ font-family:var(--serif);font-size:28px;line-height:1.3;color:#fff2d2;
+ font-weight:600;letter-spacing:.09em;text-shadow:0 2px 9px #2c0c0c;
+}
+html body #personalCenterPanel .personal-center-heading small{
+ font-size:12px;color:#f3dca7;line-height:1.7;margin-top:8px;max-width:165px;
+}
+#personalCenterPanel .personal-opera-mascot{
+ position:absolute;z-index:1;right:25px;bottom:7px;
+ width:112px;height:118px;object-fit:contain;
+ filter:drop-shadow(0 5px 7px #2e101c99);
+ animation:personal-opera-greet 3.6s ease-in-out infinite;
+ pointer-events:none;
+}
+@keyframes personal-opera-greet{
+ 0%,100%{transform:translateY(0) rotate(-2deg)}
+ 50%{transform:translateY(-4px) rotate(2deg)}
+}
+html body #personalCenterPanel .personal-center-close{
+ position:absolute;z-index:2;right:11px;top:10px;width:31px;height:31px;
+ display:grid;place-items:center;line-height:1;color:#fff1d3;background:#491b16a6;
+ border:1px solid #f2ce869c;border-radius:50%;
+}
+#personalCenterPanel .personal-center-close:hover,
+#personalCenterPanel .personal-center-close:focus-visible{background:#b34a35;color:white}
+html body #personalCenterPanel .v7-sync-status{
+ margin:0;flex-shrink:0;padding:9px 22px 8px;
+ background:#eadbbe4f;border-bottom:1px solid #dfc79e;
+ color:#57664d;font-size:11px;line-height:1.45;
+}
+html body #personalCenterPanel .personal-auth{
+ padding:16px 22px 22px;overflow-y:auto;min-height:0;scrollbar-color:#c1a070 #f8ecd5;
+}
+html body #personalCenterPanel .personal-auth-tabs{
+ padding:4px;gap:4px;border:1px solid #d9ba87;border-radius:9px;
+ background:#ecdab9;margin:0 0 17px;position:relative;
+}
+html body #personalCenterPanel .personal-auth-tab{
+ min-height:39px;border:1px solid transparent;border-radius:6px;
+ color:#79583e;font-size:14px;font-family:var(--serif);font-weight:600;
+}
+html body #personalCenterPanel .personal-auth-tab[aria-selected="true"]{
+ background:linear-gradient(140deg,#a44c38,#823125);
+ border-color:#b5754c;box-shadow:inset 0 0 0 1px #f6ce8680,0 2px 5px #4e271a29;
+ color:#fff5d8;
+}
+html body #personalCenterPanel .personal-auth-form{gap:12px}
+html body #personalCenterPanel .personal-auth-field{
+ font-size:12px;font-weight:500;gap:5px;color:#644530;
+}
+html body #personalCenterPanel .personal-auth-field input{
+ min-height:43px;border-radius:7px;border:1px solid #cfb38b;
+ background:#fffdf6;color:#392d24;padding:0 12px;font-size:14px;
+ box-shadow:inset 0 1px 4px #8c61330a;
+}
+#personalCenterPanel .personal-auth-field input::placeholder{color:#9b866e;font-size:12px}
+html body #personalCenterPanel .personal-auth-field input:focus{
+ border-color:#a64c35;outline:2px solid #d8b87970;outline-offset:1px;
+}
+html body #personalCenterPanel .personal-auth-message{min-height:0;font-size:12px;color:#9b3929;line-height:1.5}
+#personalCenterPanel .personal-auth-message:empty{display:none}
+html body #personalCenterPanel .personal-auth-submit,
+html body #personalCenterPanel .personal-center-all{
+ position:relative;min-height:46px;margin-top:4px;border-radius:8px;
+ border:1px solid #b77c40;
+ background:linear-gradient(135deg,#ae5439,#7c2e25);color:#fff2cf;
+ font-family:var(--serif);font-size:16px;font-weight:600;letter-spacing:.1em;
+ box-shadow:inset 0 0 0 3px #ffdf9536,0 4px 9px #75442a22;
+}
+html body #personalCenterPanel :is(.personal-auth-submit,.personal-center-all):hover{
+ background:linear-gradient(135deg,#bd674b,#94382e);
+}
+#personalCenterPanel .personal-auth-submit:disabled{opacity:.6;cursor:wait}
+#personalCenterPanel :is(button,input):focus-visible{outline:2px solid #b78748;outline-offset:2px}
+html body #personalCenterPanel .personal-account{overflow-y:auto;min-height:0}
+html body #personalCenterPanel .personal-account-summary{
+ margin:12px 16px 4px;padding:12px;border:1px solid #cfad75;border-radius:10px;
+ background:linear-gradient(135deg,#f7e5c1,#fff7e5);
+}
+html body #personalCenterPanel .personal-account-avatar{
+ width:44px;height:44px;border-radius:9px;background:#a54834;color:#fff0ca;
+ border:2px solid #cfaa65;box-shadow:inset 0 0 0 2px #d88a5b;
+}
+html body #personalCenterPanel .personal-logout{
+ border:1px solid #cba776;padding:6px 10px;border-radius:6px;background:#fff4df;color:#84432e;
+}
+html body #personalCenterPanel .personal-favorites{flex-shrink:0;max-height:180px;overflow-y:auto}
+html body #personalCenterPanel .v7-account-tools{
+ flex-shrink:0;padding:14px 18px 19px;border-top:1px dashed #d0b581;
+ background:#f1e0bd42;
+}
+#personalCenterPanel .v7-account-tools button{border-radius:7px;border-color:#caae7f;background:#fff8e7;color:#73452f}
+#personalCenterPanel .v7-account-tools button:hover{background:#f0dfbb}
+@media(max-width:480px){
+ html body #personalCenterPanel{width:min(390px,calc(100vw - 32px));max-height:calc(100dvh - 82px);top:calc(100% + 8px)}
+ html body #personalCenterPanel .personal-center-heading{min-height:117px;padding:16px 122px 16px 18px}
+ html body #personalCenterPanel .personal-center-heading strong{font-size:24px}
+ #personalCenterPanel .personal-opera-mascot{width:90px;height:96px;right:21px}
+ html body #personalCenterPanel .personal-auth{padding:14px 17px 19px}
+}
+@media(max-height:680px){
+ html body #personalCenterPanel .personal-center-heading{min-height:100px;padding-top:13px;padding-bottom:13px}
+ #personalCenterPanel .personal-opera-mascot{height:88px;width:84px;bottom:5px}
+}
+@media(prefers-reduced-motion:reduce){
+ #personalCenterPanel .personal-opera-mascot{animation:none}
+}
+html body[data-atmosphere-motion="paused"] #personalCenterPanel .personal-opera-mascot{animation-play-state:paused}

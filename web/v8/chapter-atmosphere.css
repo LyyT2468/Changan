@@ -1,0 +1,273 @@
+/* Nine distinct full-page scenic illustrations, with real fixed image elements
+   under transparent content sections. No new content modules.
+   All images are local artistic illustrations, not historical documentation. */
+:root{
+ --at-home:url('/v8/competition-art/living-changan.webp');
+ --at-places:url('/v8/competition-art/changan-scroll.webp');
+ --at-relic:url('/v8/competition-art/collection-scroll.webp');
+ --at-heritage:url('/v8/competition-art/heritage-scroll.webp');
+ --at-food:url('/v8/competition-art/food-scroll.webp');
+ --at-itinerary:url('/v8/competition-art/itinerary-scroll.webp');
+ --at-practical:url('/v8/competition-art/practical-scroll.webp');
+ --at-passport:url('/v8/competition-art/passport-scroll.webp');
+ --at-saved:url('/v8/competition-art/saved-scroll.webp');
+ --at-veil:linear-gradient(90deg,rgba(255,247,226,.06) 0%,rgba(255,249,234,.28) 15%,rgba(255,249,235,.47) 36%,rgba(255,249,235,.38) 60%,rgba(255,247,224,.07) 100%);
+ --at-light:radial-gradient(ellipse 31% 16% at 22% 46%,rgba(255,248,218,.42),transparent 77%),radial-gradient(ellipse 26% 14% at 78% 32%,rgba(255,235,177,.31),transparent 76%);
+}
+html body{--at-scene:var(--at-home);--at-paper:#f3e4cb;--at-accent:#963e2b}
+html body[data-page-view="places"],html body #places,html body #360-viewer{--at-scene:var(--at-places);--at-paper:#eddfc2;--at-accent:#803d2b}
+html body[data-page-view="culturalRelic"],html body[data-page-view="culturalRelic"] #places{--at-scene:var(--at-relic);--at-paper:#e9d8b6;--at-accent:#80532b}
+html body[data-page-view="heritage"],html body #heritage{--at-scene:var(--at-heritage);--at-paper:#eddfc6;--at-accent:#9c3e30}
+html body[data-page-view="food"],html body #food{--at-scene:var(--at-food);--at-paper:#ead8b6;--at-accent:#a34b2c}
+html body[data-page-view="itinerary"],html body #itinerary{--at-scene:var(--at-itinerary);--at-paper:#e4e4cc;--at-accent:#426452}
+html body[data-page-view="practical"],html body #practical{--at-scene:var(--at-practical);--at-paper:#e8e6ce;--at-accent:#4b6d61}
+html body[data-page-view="passport"],html body #passport{--at-scene:var(--at-passport);--at-paper:#efdbb8;--at-accent:#9a4430}
+html body[data-page-view="saved"],html body #saved{--at-scene:var(--at-saved);--at-paper:#e8d9c1;--at-accent:#77604c}
+html body .hero,html body .scroll-discovery{--at-scene:var(--at-home);--at-paper:#f3e4cb;--at-accent:#963e2b}
+/* The scenic layer is a real image element, not a CSS background on a
+   scrolling section. It sits below the main content in a positive stacking
+   order. It works even if background-attachment:fixed is not supported. */
+html body{
+ background:linear-gradient(115deg,#f3e1bd,#e7d6b7)!important;
+ isolation:isolate;
+}
+html body:not([data-page-view]){
+ background:var(--at-veil),url('/v8/competition-art/living-changan.webp') center/cover no-repeat fixed!important;
+}
+#chapterScene{
+ display:none;
+ position:fixed!important;
+ inset:0!important;
+ z-index:0!important;
+ overflow:hidden!important;
+ pointer-events:none!important;
+ user-select:none!important;
+ background:#d9c5a5;
+}
+/* Static image as an independent fallback behind the fixed foreground layer. */
+html body[data-page-view]{
+ background:var(--at-veil),var(--at-scene) center top/cover fixed no-repeat!important;
+ background-color:var(--at-paper)!important;
+}
+html body[data-page-view] > #chapterScene{display:block!important}
+#chapterScene img{
+ position:absolute!important;
+ inset:0!important;
+ width:100%!important;
+ height:100%!important;
+ max-width:none!important;
+ max-height:none!important;
+ object-fit:cover!important;
+ object-position:center!important;
+ opacity:1!important;
+ visibility:visible!important;
+ display:none;
+ transform-origin:50% 50%;
+ --chapter-direction:1;
+ transform:scaleX(var(--chapter-direction));
+ animation:chapter-picture-drift 28s ease-in-out infinite alternate;
+}
+html body[data-page-view="places"] #chapterScene img[data-scene="places"],
+html body[data-page-view="culturalRelic"] #chapterScene img[data-scene="culturalRelic"],
+html body[data-page-view="heritage"] #chapterScene img[data-scene="heritage"],
+html body[data-page-view="food"] #chapterScene img[data-scene="food"],
+html body[data-page-view="itinerary"] #chapterScene img[data-scene="itinerary"],
+html body[data-page-view="practical"] #chapterScene img[data-scene="practical"],
+html body[data-page-view="passport"] #chapterScene img[data-scene="passport"],
+html body[data-page-view="saved"] #chapterScene img[data-scene="saved"]{
+ display:block!important;
+}
+html body[data-page-view="places"] #chapterScene{background:#abbaa0}
+html body[data-page-view="culturalRelic"] #chapterScene{background:#bfa27e}
+html body[data-page-view="heritage"] #chapterScene{background:#bd7770}
+html body[data-page-view="food"] #chapterScene{background:#d5a174}
+html body[data-page-view="itinerary"] #chapterScene{background:#b3c3ae}
+html body[data-page-view="practical"] #chapterScene{background:#aac3bc}
+html body[data-page-view="passport"] #chapterScene{background:#c4a078}
+html body[data-page-view="saved"] #chapterScene{background:#b6a58b}
+/* Keep the right and left painting visible. The central reading veil is
+   translucent only; never use an opaque beige cover on the entire page. */
+#chapterScene::after{
+ content:"";position:absolute;inset:0;z-index:2;
+ background:linear-gradient(90deg,transparent 0%,rgba(255,249,235,.12) 12%,rgba(255,248,230,.28) 38%,rgba(255,248,230,.18) 60%,transparent 92%);
+ pointer-events:none;
+}
+#chapterScene .chapter-scene-glow{
+ position:absolute;inset:-15%;z-index:1;pointer-events:none;
+ background:radial-gradient(ellipse 30% 14% at 21% 45%,rgba(255,241,200,.41),transparent 80%),radial-gradient(ellipse 35% 20% at 73% 35%,rgba(255,218,144,.22),transparent 77%);
+ animation:chapter-glow-drift 18s ease-in-out infinite alternate;
+}
+/* Recompose only the two illustrations whose main subject used to sit
+   under the right-hand content. The artwork is mirrored, not the cards,
+   gallery photographs or text. Keep orientation in every animation frame. */
+#chapterScene img:is([data-scene="food"],[data-scene="culturalRelic"]){
+ --chapter-direction:-1;
+ object-position:100% center!important;
+}
+html body:is([data-page-view="food"],[data-page-view="culturalRelic"]) #chapterScene::after{
+ background:linear-gradient(90deg,transparent 0%,transparent 29%,rgba(255,248,230,.06) 50%,rgba(255,248,230,.18) 75%,rgba(255,248,230,.28) 100%);
+}
+@keyframes chapter-picture-drift{
+ from{transform:scale(1.025) scaleX(var(--chapter-direction,1)) translate3d(-.2%,.2%,0)}
+ to{transform:scale(1.085) scaleX(var(--chapter-direction,1)) translate3d(1.0%,-.5%,0)}
+}
+@keyframes chapter-glow-drift{from{transform:translate3d(-3%,1%,0)}to{transform:translate3d(6%,-2%,0)}}
+/* Every primary route (including the shared places/relic view) must be clear
+   of the old opaque section backgrounds. Only the root sections are changed;
+   card interiors, the nested 360 viewer and detail dialogs remain intact. */
+html body[data-page-view] > main{position:relative!important;z-index:1!important;background:none!important}
+html body[data-page-view] > main > section:is(#places,#heritage,#food,#itinerary,#practical,#passport,#saved,#360-viewer){
+ background:transparent!important;
+ background-image:none!important;
+ background-color:transparent!important;
+ color:#3a2a21;
+ animation:none!important;
+}
+/* Some original layouts had corner ornaments on pseudo-elements. The new
+   panorama already provides decoration, without the old flower corner. */
+html body[data-page-view] > main > section:is(#places,#heritage,#food,#itinerary,#practical,#passport,#saved)::before{
+ background:none!important;
+ border:0!important;
+ box-shadow:none!important;
+}
+html body[data-page-view] > footer{position:relative;z-index:1}
+html body:not([data-page-view]) main > .scroll-discovery{
+ background:linear-gradient(90deg,#fff6e5a8,#fff6e53a),url('/v8/competition-art/living-changan.webp') center/cover no-repeat!important;
+}
+html body[data-page-view] #heritage .heritage-intro > :is(h2,p,.kicker),
+html body[data-page-view] #food .food-aside > :is(h2,p,.kicker),
+html body[data-page-view] #itinerary > .wrap > :is(h2,p,.kicker),
+html body[data-page-view] #passport .v6-passport-intro > :is(h2,p,.kicker),
+html body[data-page-view] .section-head > div > :is(h2,p,.kicker){
+ text-shadow:0 1px 6px #fff9eb,0 0 14px #fff5dd;
+}
+#heritageIntroReplay{
+ display:inline-flex;align-items:center;gap:7px;margin:14px 0 0;padding:8px 14px;
+ border:1px solid #b78a59;border-radius:7px;background:#fff8e6e8;color:#863c2b;
+ font:inherit;font-size:13px;cursor:pointer;
+}
+#heritageIntroReplay:hover,#heritageIntroReplay:focus-visible{background:#a54934;color:white}
+#heritage-shadow-intro .shadow-actions{align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:90%}
+#heritage-shadow-intro .shadow-audio-status{font-size:12px;color:#ffe0a2;max-width:260px;text-align:right;text-shadow:0 1px 4px #2a150d}
+#heritage-shadow-intro .shadow-audio-status:empty{display:none}
+#heritage-shadow-intro .shadow-audio-file{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#heritage-shadow-intro [hidden]{display:none!important}
+#heritage-shadow-intro.waiting-for-sound :is(.shadow-figure,.shadow-body,.shadow-arm,.shadow-sleeve){animation-play-state:paused!important}
+/* Existing homepage hero photograph remains on top of its scenic background. */
+html body main #home.hero{
+ background-color:var(--at-paper)!important;
+ background-image:var(--at-scene)!important;
+ background-position:center center!important;
+ background-size:cover!important;
+ background-repeat:no-repeat!important;
+}
+html body main #home.hero::before{background:none!important}
+html body main #home.hero::after{
+ background:linear-gradient(90deg,#fff5de6b 0%,#fff6e4bc 26%,#fff6e4de 36%,#fff4e234 60%,transparent 82%);
+}
+html body main .intro-strip{background:rgba(255,248,232,.88)!important}
+/* Strong, legible headings directly on scenery; nested cards preserve their
+   existing surfaces, 3D/360 viewers, videos, forms, games and journal. */
+html body main :is(#places,#food,#heritage,#itinerary,#practical,#passport,#saved) > .wrap > .section-head h2,
+html body main #heritage .heritage-intro > h2,
+html body main #food .food-aside > h2,
+html body main #passport .v6-passport-intro > h2,
+html body main .scroll-discovery .scroll-heading h2{
+ color:var(--at-accent)!important;
+ text-shadow:0 1px 0 #fff8e9,0 2px 14px #fff6dfd9;
+}
+html body main :is(#places,#itinerary,#practical,#saved) > .wrap > .section-head :is(.kicker,.section-desc,.text-link),
+html body main #heritage .heritage-intro > :is(p,.kicker),
+html body main #food .food-aside > :is(p,.kicker),
+html body main #passport .v6-passport-intro > :is(p,.kicker),
+html body main .scroll-discovery .scroll-heading > :is(p,span){
+ color:#4b3828!important;
+ text-shadow:0 1px 6px #fff9e9,0 0 11px #fff8e6;
+}
+html body main #heritage::before{opacity:.16}
+/* Desktop relic gallery: preserve a genuine left viewing strip as the
+   visitor scrolls, including on the gallery rows. Keep actual 360 viewer,
+   upload control, all relic cards and detail actions in their original DOM. */
+@media(min-width:1120px){
+ html body[data-page-view="culturalRelic"] #places > .wrap{
+  width:min(56vw,1120px)!important;
+  margin-left:auto!important;
+  margin-right:clamp(26px,4.8vw,104px)!important;
+ }
+ html body[data-page-view="culturalRelic"] #places > .wrap > .section-head{
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(245px,.88fr);
+  align-items:center;gap:clamp(14px,1.6vw,28px);
+ }
+ html body[data-page-view="culturalRelic"] #places .cultural-viewer-card{
+  width:100%;min-width:0;border:1px solid #c09d65;border-radius:12px;
+  box-shadow:0 14px 36px #47301638;
+ }
+ html body[data-page-view="culturalRelic"] #relicGrid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+ html body[data-page-view="food"] #food .food-aside{
+  border-radius:14px;padding:18px 16px 0;
+  background:linear-gradient(180deg,rgba(255,248,231,.92) 0,rgba(255,248,231,.84) 150px,rgba(255,248,231,.28) 265px,transparent 350px);
+ }
+}
+@media(min-width:1120px) and (max-width:1279px){
+ html body[data-page-view="culturalRelic"] #places > .wrap > .section-head{
+  grid-template-columns:1fr;
+ }
+ html body[data-page-view="culturalRelic"] #places .cultural-viewer-card{
+  max-width:500px;
+ }
+}
+@media(max-width:1119px){
+ html body:is([data-page-view="food"],[data-page-view="culturalRelic"]) #chapterScene::after{
+  background:linear-gradient(90deg,#fff3d72b,#fff6df9c 49%,#fff5e574);
+ }
+}
+/* A small shared control, not a new content card. */
+.atmosphere-controls{
+ position:fixed;left:max(15px,env(safe-area-inset-left));bottom:max(17px,env(safe-area-inset-bottom));z-index:36;
+ display:flex;align-items:center;gap:5px;max-width:calc(100vw - 30px);
+ padding:5px;border:1px solid #bfa16b;border-radius:30px;
+ box-shadow:0 4px 20px #4939232b,inset 0 0 0 2px #fff5df;
+ background:#fffaeefa;color:#67432b;font-family:inherit;font-size:12px;
+}
+.atmosphere-controls[hidden]{display:none}
+.atmosphere-controls button{
+ appearance:none;background:transparent;color:#72432e;border:1px solid transparent;
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;white-space:nowrap;
+ padding:5px 10px;border-radius:22px;cursor:pointer;font-family:inherit;font-size:12px;font-weight:500;line-height:1.3;
+}
+.atmosphere-controls button:hover,.atmosphere-controls button:focus-visible{background:#f1e3c8;border-color:#c8a675;outline:2px solid #af8655;outline-offset:1px}
+.atmosphere-controls #atmosphereMusic[aria-pressed="true"]{background:#8e4836;color:#fff7e5;border-color:#8e4836}
+.atmosphere-controls #atmosphereMotion[aria-pressed="true"]{background:#e7e2ce;color:#4b5b4e;border-color:#aeb49b}
+.atmosphere-controls .at-icon{font-size:16px;line-height:1}
+.atmosphere-controls label{display:flex;align-items:center;padding:0 7px;gap:5px}
+.atmosphere-controls input[type=range]{width:64px;accent-color:#98533e;cursor:pointer}
+.atmosphere-status{position:absolute;left:0;bottom:calc(100% + 8px);max-width:240px;width:max-content;background:#fff9ed;border:1px solid #c7a977;border-radius:7px;padding:6px 10px;color:#774630;box-shadow:0 4px 14px #49392322}
+.atmosphere-status:empty{display:none}
+html body[data-atmosphere-motion="paused"] #chapterScene img,
+html body[data-atmosphere-motion="paused"] #chapterScene .chapter-scene-glow,
+html body[data-atmosphere-motion="paused"] #home .hero-image{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){
+ html body:not([data-atmosphere-motion="playing"]) #chapterScene img,
+ html body:not([data-atmosphere-motion="playing"]) #chapterScene .chapter-scene-glow{animation-play-state:paused!important}
+}
+@media(max-width:720px){
+ #chapterScene img{object-position:70% center!important}
+ #chapterScene::after{background:linear-gradient(90deg,#fff4df75,#fff7e6a0 48%,#fff4df52)}
+ html body main #home.hero::after{background:linear-gradient(180deg,transparent 14%,#fff5e225 28%,#fff7e4e8 48%,#fff5e38a 100%)}
+ .atmosphere-controls{left:9px;bottom:9px;gap:2px;padding:4px}
+ .atmosphere-controls button{padding:4px 7px;font-size:11px;min-height:34px}
+ .atmosphere-controls label{padding:0 3px}.atmosphere-controls input[type=range]{width:48px}
+}
+@media print{
+ .atmosphere-controls,#chapterScene{display:none!important}
+ html body,html body main :is(#places,#heritage,#food,#itinerary,#practical,#passport,#saved){background:#fff!important;animation:none!important}
+}
+
+.atmosphere-controls{gap:2px;padding:3px;font-size:11px}
+.atmosphere-controls button{min-height:30px;padding:3px 7px;gap:4px;font-size:11px}
+.atmosphere-controls .at-icon{font-size:13px}
+.atmosphere-controls label{padding:0 4px;gap:3px}
+.atmosphere-controls input[type=range]{width:48px}
+@media(max-width:380px){.atmosphere-controls button{padding:3px 5px}.atmosphere-controls input[type=range]{width:36px}}

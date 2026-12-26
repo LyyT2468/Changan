@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>长安星空照片环廊</title><link rel="stylesheet" href="photo-ring.css?v=40"><style>body{margin:0;background:#04070a;color:#f2e7ce}#photo-host{position:absolute;inset:0}#static-note{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px;font:14px system-ui}#static-note img{max-width:90vw;max-height:76vh;object-fit:contain;margin:auto}#static-note p{padding:10px}</style></head>
+<body><div id="photo-host"><div id="static-note">正在打开照片环廊…</div></div><script src="/vendor/vue.global.prod.js"></script><script type="module">
+import {loadPhotoGallery} from './photo-gallery.js?v=45'
+import {fallbackPhotos} from './photo-manifest.js?v=21'
+const id=Number(location.search.slice(1)),known=fallbackPhotos[id]||[]
+loadPhotoGallery(document.getElementById('photo-host'),{id,title:'景点',primary:known[0]?new URL(known[0],location.href).href:null})
+</script><script>setTimeout(()=>{const n=document.getElementById('static-note');if(n)n.textContent='照片查看器未能启动，请返回主站或刷新。'},3500)</script></body></html>

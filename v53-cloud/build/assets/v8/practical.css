@@ -1,0 +1,34 @@
+/* A compact, functional travel preparation notebook. */
+#practical .section-head{margin-bottom:24px}
+#practical .practical-prep{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:21px 25px;margin:0 0 18px;background:linear-gradient(105deg,#fffaf0,#f1e4c8);border:1px solid #d7bd93;border-radius:16px;box-shadow:0 6px 24px #9576430f;color:#614331}
+#practical .practical-prep h3,#practical .practical-season-head h3{font:500 clamp(20px,2vw,27px) var(--serif,serif);color:#8b4935;margin:0 0 4px}
+#practical .practical-prep p{font-size:13px;margin:0;color:#7b6850}
+#practical .practical-progress{display:grid;gap:7px;text-align:right;min-width:150px}
+#practical .practical-progress strong{font-size:13px;color:#8b4935}
+#practical progress{height:7px;width:100%;accent-color:#a34d38;border:0;border-radius:99px;overflow:hidden}
+#practical progress::-webkit-progress-bar{background:#e0cba7;border-radius:99px}#practical progress::-webkit-progress-value{background:#a34d38;border-radius:99px;transition:width .25s}
+#practical .practical-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:0;gap:16px}
+#practical .practical-item{display:flex;flex-direction:column;min-height:245px;padding:22px 21px 17px;border:1px solid #d9c6a8;border-top:3px solid #b88d59;border-radius:13px;background:#fffaf0;box-shadow:0 6px 22px #8f683913;color:#46372a}
+#practical .practical-item:has(input:checked){border-top-color:#63816b}
+#practical .practical-top{display:flex;align-items:center;gap:10px}
+#practical .practical-emblem{display:grid;place-items:center;width:43px;height:43px;border:1px solid #d2ad72;border-radius:8px;background:#f4e7ca;color:#964a35;font:500 25px var(--serif,serif)}
+#practical .practical-index{font-size:12px;letter-spacing:.08em;color:#927045}
+#practical .practical-item h3{margin:16px 0 8px;font-size:clamp(18px,1.8vw,23px);color:#65412e}
+#practical .practical-item p{font-size:14px;line-height:1.8;color:#665846;flex:1;margin:0 0 16px}
+#practical .practical-check{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:#806047;border-top:1px dashed #ddcdb1;padding-top:12px;cursor:pointer}
+#practical .practical-check input{width:18px;height:18px;accent-color:#627b62;cursor:pointer;flex:none}
+#practical .practical-check:has(input:checked){color:#4c7359}
+#practical .practical-season-head{margin:36px 0 13px}
+#practical .best-time{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;border:0;background:none;margin:0}
+#practical .best-time .season{position:relative;display:grid;grid-template-columns:43px 1fr;column-gap:11px;align-items:center;min-height:104px;border:1px solid #d9c6a8;border-radius:10px;padding:13px 14px;background:#fffaf0;box-shadow:0 4px 14px #9576430b}
+#practical .season-symbol{grid-row:span 2;display:grid;place-items:center;border-radius:50%;height:43px;width:43px;background:var(--season-bg);color:var(--season-ink);font:500 25px var(--serif,serif)}
+#practical .spring{--season-bg:#e9ebd8;--season-ink:#62794c}#practical .summer{--season-bg:#eee1ce;--season-ink:#a76b40}#practical .autumn{--season-bg:#f3dfbd;--season-ink:#a57336}#practical .winter{--season-bg:#e4e8e7;--season-ink:#57747d}
+#practical .season strong{font-size:17px;color:#554333;align-self:end;line-height:1.4}#practical .season span{font-size:12px;color:#75654f;line-height:1.5;align-self:start}
+@media(max-width:1000px){#practical .practical-grid,#practical .best-time{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){#practical .practical-grid{grid-template-columns:1fr;gap:10px}#practical .practical-item{min-height:0;padding:17px}#practical .practical-prep{flex-direction:column;align-items:stretch;gap:13px;padding:18px}#practical .practical-progress{text-align:left}#practical .best-time{gap:9px}#practical .best-time .season{grid-template-columns:1fr;gap:5px;padding:12px;align-content:start}#practical .season-symbol{grid-row:auto;width:34px;height:34px;font-size:20px}}
+
+#practical .practical-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 14px}
+#practical .practical-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#83563b;border:1px solid #d7c19e;border-radius:7px;background:#fffcf4;padding:7px 10px;font-size:12px;font-weight:500;line-height:1.45}
+#practical .practical-link-primary{color:#fff9e9;background:#98503b;border-color:#98503b}
+#practical .practical-link:hover{background:#f2e3ca;color:#75462f}#practical .practical-link-primary:hover{background:#763d2c;color:#fff9e9}
+#practical .practical-link:focus-visible{outline:2px solid #a77a44;outline-offset:2px}

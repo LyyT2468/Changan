@@ -1,0 +1,7 @@
+#places [id="360-viewer"]{margin:28px 0;padding:24px 0;background:#fffaf0;color:#594637;border:1px solid #ddc9a6;border-radius:12px}#places [id="360-viewer"]>.wrap{width:calc(100% - 32px)}body[data-page-view="culturalRelic"] #places [id="360-viewer"]{display:none!important}.relic-photo img{object-fit:contain!important;filter:none!important;image-rendering:auto}.hd-video-tools{font-size:13px;padding:10px;background:#f5e7d0;color:#63432d}.hd-video-tools input{max-width:100%}.hd-video-tools summary{cursor:pointer}.hd-video-tools input{margin-top:8px}
+#closeViewers[hidden]{display:none!important}
+#places .viewer-thumb{border-radius:9px;background:#fffcf4;transition:box-shadow .2s,transform .2s}
+#places .viewer-thumb:hover,#places .viewer-thumb[aria-pressed=true]{box-shadow:0 5px 20px #64341b16;border-color:#a85939;transform:translateY(-2px)}
+#places .viewer-thumb img{border-radius:5px}
+#places .viewer-box{max-width:1040px;border-radius:12px;background:#ebe1ce}
+#places .viewer-thumb strong{color:#773924}

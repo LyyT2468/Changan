@@ -1,0 +1,25 @@
+/* A photo-only star gallery. Images are original team photos and credited open-license additions. */
+.mc-ring{position:absolute;inset:0;overflow:hidden;background:#030608;color:#f5e8ce;isolation:isolate;touch-action:none;cursor:grab;font:14px/1.5 system-ui,sans-serif}
+.mc-ring:active{cursor:grabbing}
+.mc-ring-sky{position:absolute;inset:0;z-index:0;pointer-events:none;background-color:#06090d;background-image:radial-gradient(circle at 18% 43%,#fff 0 1px,transparent 2px),radial-gradient(circle at 70% 60%,#b9ccd9 0 1px,transparent 2px),radial-gradient(circle at 40% 7%,#eee6cb 0 .8px,transparent 1.6px),radial-gradient(circle at 64% 29%,#a6b5ca 0 .8px,transparent 1.8px),radial-gradient(ellipse at 50% 54%,#15212b 0%,#04070a 69%);background-size:127px 113px,173px 157px,229px 195px,83px 101px,100% 100%}
+.mc-ring-track{position:absolute;inset:0 0 53px;perspective:1700px;transform-style:preserve-3d;overflow:visible;perspective-origin:50% 50%}
+.mc-ring-card{position:absolute;left:50%;top:50%;width:clamp(180px,48%,710px);height:83%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;backface-visibility:hidden;will-change:transform;pointer-events:none;border:1px solid #d7c29835;border-radius:7px;background:#080d14;box-shadow:0 10px 36px #0009;overflow:hidden}
+.mc-ring-photo{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;user-select:none;padding:4px}
+.mc-ring-message{position:absolute;inset:12px 12px 59px;display:grid;place-content:center;text-align:center;padding:24px;z-index:300;pointer-events:none;color:#f0e5ce}
+.mc-ring-message[hidden]{display:none}
+.mc-ring-bar{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 10px;z-index:500;background:#0a1018c9;border-top:1px solid #fff2;flex-wrap:wrap;cursor:default}
+.mc-ring-button{font:inherit;color:#f2e7ce;border:1px solid #8c826a99;background:#111d27;border-radius:5px;padding:7px 10px;cursor:pointer}.mc-ring-button:hover{background:#35434a}.mc-ring-button:disabled{opacity:.45;cursor:default}
+.mc-ring-count{min-width:70px;color:#e7d1a9;margin-left:8px}
+@media(max-width:600px){.mc-ring-card{width:66%;height:76%}.mc-ring-bar{gap:4px}.mc-ring-button{font-size:12px;padding:5px 8px}.mc-ring-count{font-size:11px}.mc-ring-track{bottom:63px}}
+
+.mc-ring-card[hidden],.mc-ring-card[data-slot=hidden]{display:none!important}.mc-ring-dragging{cursor:grabbing}.mc-ring:focus-visible{outline:2px solid #c7a86c;outline-offset:-2px}
+@media(max-width:600px){.mc-ring-track{perspective:900px}.mc-ring-card{border-radius:4px}.mc-ring-photo{padding:2px}}
+
+.mc-ring-credit{display:inline-flex;align-items:center;text-decoration:none;font-size:12px;color:#d9c9ab}.mc-ring-credit:focus-visible{outline:2px solid #c7a86c}
+.mc-ring .gesture-host{position:absolute;right:10px;top:10px;z-index:120;max-width:min(270px,55%);background:#14272de8;padding:7px;border-radius:9px;color:#fff1d3;font-size:12px}.mc-ring .gesture-host button{background:#263a3d;color:#fff1d3;border:1px solid #9f9278;border-radius:5px;padding:5px;cursor:pointer}.mc-ring .gesture-host video{width:100px;display:block;margin-left:auto;transform:scaleX(-1)}.mc-ring .gesture-host small{display:block;line-height:1.4}
+
+.mc-ring .gesture-host{top:auto;bottom:55px;right:0;left:0;max-width:none;display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;padding:3px;border-radius:0}.mc-ring .gesture-actions{display:flex;gap:4px}.mc-ring .gesture-host video{width:64px;height:48px;object-fit:cover}.mc-ring .gesture-settings{width:100%;text-align:center}.mc-ring .gesture-host small{font-size:11px}.mc-ring .gesture-settings select{max-width:180px}
+
+.mc-ring .gesture-host{position:static;display:inline-flex;align-items:center;gap:4px;background:none;padding:0;max-width:100%}.mc-ring .gesture-host .gesture-video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.mc-ring .gesture-status{max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mc-ring .gesture-settings{width:auto}.mc-ring .gesture-settings a{color:inherit}
+
+.mc-ring .gesture-host .gesture-video.is-active{position:static;width:40px;height:30px;opacity:1;object-fit:cover;transform:scaleX(-1);border-radius:3px}

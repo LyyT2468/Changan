@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>长安三维展品</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 48% 48%,#273b41,#102126);color:#fff4d9;font:14px system-ui;background-color:#21363b}
+#canvas{position:absolute;inset:0 0 76px}canvas{width:100%;height:100%;display:block;touch-action:none}header{position:absolute;left:15px;top:12px;pointer-events:none}b{font:20px serif}small{display:block;margin-top:5px;font-size:12px;color:#e3d9bf}
+footer{position:absolute;min-height:55px;bottom:0;left:0;right:0;display:flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:8px 3px;background:#122529f7}
+button,.file-label{padding:7px 11px;color:#fff1d3;background:#263a3d;border:1px solid #9f9278;border-radius:6px;cursor:pointer;font:inherit}button:hover,button[aria-pressed=true]{background:#923b26}
+#load{position:absolute;inset:22% 9% auto;text-align:center;line-height:1.7}#load img{display:block;max-width:min(240px,70%);max-height:26vh;margin:0 auto 12px;object-fit:contain}#load p{margin:0 0 10px}#load span{color:#f2d8a7}#load[hidden],[hidden]{display:none!important}.file-label input{position:absolute;width:1px;height:1px;opacity:0}
+ .gesture-host{position:absolute;bottom:57px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;background:#122529;color:#fff1d3;padding:4px;z-index:3}.gesture-host button{font-size:11px;padding:4px 7px}.gesture-host small{font-size:11px;margin:0}.gesture-preview video{width:64px;height:48px;object-fit:cover;transform:scaleX(-1);display:block}.gesture-actions{display:flex;gap:4px}.gesture-settings{width:100%;text-align:center}.gesture-settings select{max-width:180px}#canvas{bottom:125px} @media(max-width:420px){#canvas{bottom:155px}.gesture-host{bottom:83px}}
+.gesture-host{position:static;display:inline-flex;align-items:center;gap:4px;padding:0;background:none;max-width:100%}.gesture-host .gesture-toggle{font:inherit;padding:7px 11px}.gesture-video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.gesture-status{max-width:135px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gesture-settings{width:auto}.gesture-settings a{color:inherit}#canvas{bottom:76px}@media(max-width:420px){#canvas{bottom:110px}}
+.gesture-host .gesture-video.is-active{position:static;width:40px;height:30px;opacity:1;object-fit:cover;transform:scaleX(-1);border-radius:3px}
+</style></head><body id="museum"><div id="canvas"></div><header><b></b><small data-model-label>正在检查本机模型</small></header><div id="load" role="status">正在检查三维模型文件。未导入模型时，请在下方选择授权 GLB。</div>
+<footer><button id="spin">环绕</button><button id="front">正面</button><button id="over">俯瞰</button><button id="closer" aria-label="放大">＋</button><button id="out" aria-label="缩小">−</button><button id="reset">复位</button><label class="file-label">导入 GLB<input id="local-file" type="file" accept=".glb,model/gltf-binary"></label></footer>
+<script src="/vendor/vue.global.prod.js"></script><script src="../album.js"></script><script type="module">
+const q=new URLSearchParams(location.search),id=Number(q.get('id')||location.search.slice(1)),study=q.get('mode')==='study'
+const names={2:'西安城墙',3:'大雁塔',4:'小雁塔',6:'大唐芙蓉园',9:'西安钟楼',12:'大明宫 · 丹凤门',10:'西安鼓楼'}
+const label=document.querySelector('header small'),load=document.querySelector('#load'),controls=[...document.querySelectorAll('footer button')]
+let instance
+const footer=document.querySelector('footer');new ResizeObserver(()=>{document.querySelector('#canvas').style.bottom=footer.offsetHeight+'px'}).observe(footer)
+const record=await fetch('./knowledge.json').then(r=>r.json()).catch(()=>[])
+document.querySelector('b').textContent=names[id]||record[id-1]?.title||'三维展品'
+const init=async()=>{if(!instance){instance=(await import('./viewer.js?v=45')).viewer();try{(await import('../v34/gesture.js?v=45')).mountGesture(instance,document.querySelector('footer'))}catch(e){console.warn('手势组件不可用',e)}}return instance}
+function missing(message){
+ document.querySelector('#canvas').style.visibility='hidden';controls.forEach(b=>b.disabled=true);label.textContent='尚未取得本机实测模型'
+ load.hidden=false;load.replaceChildren()
+ const p=document.createElement('p');p.textContent=message;load.append(p)
+ const s=document.createElement('span');s.textContent='可选择已获授权的 GLB 文件。没有文件时仍可观看照片或访问已核对的原网站。';load.append(s)
+}
+try{
+ const available=study||(await fetch('/v8/models/'+id+'.glb',{method:'HEAD'})).ok
+ if(!available)missing('如已获得实测模型，可从下方导入 GLB 文件。')
+ else{
+   const loaded=study?await (await init()).showStudy(id):await (await init()).show(id,{allowStudy:false})
+   if(loaded){label.textContent=(study?'教学复原（非实测）':'本机导入模型')+' · 拖动旋转 / 滚轮缩放';if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelector('#spin').click()}
+   else missing('该模型文件无法读取。')
+ }
+}catch(e){missing('无法启动三维场景，请检查浏览器 WebGL 或模型文件。')}
+document.querySelector('#local-file').onchange=async e=>{
+ const file=e.target.files?.[0];e.target.value=''
+ if(!file)return
+ try{const ok=await (await init()).importFile(file,id);if(ok){document.querySelector('#canvas').style.visibility='visible';controls.forEach(b=>b.disabled=false);load.hidden=true;label.textContent='本机导入模型 · 拖动旋转 / 滚轮缩放'}}catch(error){missing('模型读取失败：'+error.message)}
+}
+</script></body></html>

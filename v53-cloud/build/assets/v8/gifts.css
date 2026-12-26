@@ -1,0 +1,75 @@
+/* Six compact, editorial souvenir cards; one locally stored art sheet. */
+.gift-section{position:relative;margin:26px 0;padding:clamp(17px,2.4vw,32px);border:1px solid #b89964;border-top:3px solid #a35239;border-radius:18px;background:linear-gradient(120deg,#fdf8edee,#f4e4cfee);box-shadow:0 14px 34px #583a1d13;isolation:isolate;text-align:left}
+.gift-heading{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.gift-kicker{color:#9c7642;font-size:12px;letter-spacing:.13em}
+.gift-heading h3{font:500 clamp(26px,3vw,43px)/1.28 var(--serif,serif);letter-spacing:.02em;color:#8c3929;margin:7px 0 8px}
+.gift-heading p{color:#665644;font-size:14px;margin:0}
+.gift-progress{display:grid;gap:9px;text-align:right;flex-shrink:0;font-size:13px;color:#8b3e2b}
+.gift-progress a{color:#7b542f;text-decoration:none;border-bottom:1px solid #bf9960;padding-bottom:3px}
+.gift-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:13px}
+.gift-card{min-width:0;overflow:hidden;border:1px solid #d0b88e;border-radius:12px;background:#fffaf0;box-shadow:0 4px 14px #8357240e;display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease}
+.gift-card:hover{transform:translateY(-4px);box-shadow:0 12px 24px #83572423}
+.gift-art{width:100%;aspect-ratio:1;background-image:url('/v8/gifts/longan-gifts.webp');background-repeat:no-repeat;background-size:300% 200%;background-color:#e6d8c5;display:block;flex-shrink:0}
+.gift-art-0{background-position:0 0}.gift-art-1{background-position:50% 0}.gift-art-2{background-position:100% 0}.gift-art-3{background-position:0 100%}.gift-art-4{background-position:50% 100%}.gift-art-5{background-position:100% 100%}
+.gift-body{display:flex;flex-direction:column;flex:1;padding:13px 12px 12px}
+.gift-origin{display:block;font-size:11px;color:#8c683c;margin-bottom:6px;line-height:1.4}
+.gift-body h4{font:600 clamp(16px,1.25vw,20px)/1.3 var(--serif,serif);color:#824332;margin:0 0 8px}
+.gift-body p{font-size:12px;line-height:1.6;color:#63574a;margin:0 0 12px;flex:1}
+.gift-actions{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.gift-actions button,.gift-actions a{font:inherit;font-size:12px;padding:7px 8px;border-radius:5px;min-height:32px;text-decoration:none;white-space:nowrap;cursor:pointer}
+.gift-actions button{border:1px solid #b38a61;background:#f8edde;color:#854733}
+.gift-actions button[aria-pressed="true"]{background:#52694f;color:#fff7dc;border-color:#52694f}
+.gift-actions a{color:#8e5a37;text-decoration:underline;text-underline-offset:3px}
+.gift-actions button:focus-visible,.gift-actions a:focus-visible,.gift-progress a:focus-visible{outline:2px solid #984e34;outline-offset:2px}
+.gift-note{font-size:11px;color:#7a6a57;line-height:1.7;margin:15px 0 0}
+.gift-note a{color:#855338}
+.mc-book-photo .gift-art{width:100%;aspect-ratio:1;max-height:none}
+@media(max-width:1150px){.gift-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.gift-body p{font-size:13px}}
+@media(max-width:630px){.gift-heading{align-items:flex-start;flex-direction:column}.gift-progress{text-align:left}.gift-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gift-body{padding:11px 9px}.gift-body p{font-size:12px}.gift-section{margin:18px 0}}
+@media(prefers-reduced-motion:reduce){.gift-card{transition:none}.gift-card:hover{transform:none}}
+
+/* V28 — an illustrated atlas in practical information, with accessible detail dialogs. */
+.gift-art-6,.gift-art-7,.gift-art-8,.gift-art-9,.gift-art-10,.gift-art-11,.gift-art-12,.gift-art-13{background-image:url('/v8/gifts/shaanxi-gifts.webp');background-size:400% 200%}
+.gift-art-6{background-position:0 0}.gift-art-7{background-position:33.333% 0}.gift-art-8{background-position:66.667% 0}.gift-art-9{background-position:100% 0}.gift-art-10{background-position:0 100%}.gift-art-11{background-position:33.333% 100%}.gift-art-12{background-position:66.667% 100%}.gift-art-13{background-position:100% 100%}
+.gift-name-link{font:inherit;color:inherit;text-align:left;display:inline;border:0;background:none;padding:0;cursor:pointer}
+.gift-name-link:hover{text-decoration:underline;text-underline-offset:4px}
+#changan-gifts .gift-card{cursor:pointer}
+.gift-progress .gift-atlas-link{color:#963d2a;font-weight:600}
+.gift-atlas{scroll-margin-top:110px;margin:4px 0 40px;background:linear-gradient(117deg,#fff9ecec,#eddfc5ef);border-top-color:#8c422c}
+.gift-recommend{display:block;background:linear-gradient(120deg,#304c3f,#48634e);color:#fff5dc;padding:20px;border:1px solid #b39c66;border-radius:12px;margin:0 0 20px;box-shadow:0 8px 16px #344c3b14}
+.gift-rec-copy{display:flex;gap:13px;align-items:center;margin-bottom:16px}
+.gift-rec-seal{display:grid;place-items:center;width:48px;height:48px;border:1px solid #d6b77e;box-shadow:inset 0 0 0 3px #365544;background:#a04d34;border-radius:8px;color:#fff0c6;font:28px var(--serif,serif);flex-shrink:0}
+.gift-rec-copy h4{color:#fff6df;font:500 23px var(--serif,serif);margin:0 0 4px}.gift-rec-copy p{margin:0;font-size:13px;color:#f0e7d0}
+.gift-rec-fields{display:grid;grid-template-columns:1fr 1fr 1.6fr auto;gap:10px;align-items:end}
+.gift-rec-fields label{display:grid;gap:5px;font-size:12px;color:#f0e4c7}
+.gift-rec-fields select,.gift-rec-fields input{width:100%;min-width:0;border:1px solid #bca577;border-radius:6px;background:#fff9ed;color:#473d2e;padding:9px 10px;min-height:40px;font:inherit;font-size:14px}
+.gift-rec-fields button{border:1px solid #d5b87b;background:#e2bf78;color:#463320;border-radius:6px;min-height:40px;padding:8px 15px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap}
+#gift-rec-status{font-size:12px;margin:5px 0 0;color:#fff2ce}#gift-rec-status:empty{display:none}
+.atlas-tools{display:flex;align-items:center;gap:15px;justify-content:space-between;flex-wrap:wrap}.atlas-filters{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.atlas-filters button,.atlas-search{border:1px solid #cbb88e;border-radius:6px;color:#694c36;background:#fffaf1;padding:8px 10px;font-size:13px}
+.atlas-filters button{cursor:pointer}.atlas-filters button[aria-pressed=true]{background:#9a4935;color:#fff6dd;border-color:#9a4935}
+.atlas-search{min-width:130px;max-width:100%;flex:0 1 200px}.atlas-result{color:#846a46;font-size:12px;margin:13px 0 10px}
+.atlas-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.atlas-card .gift-body{padding:15px}.atlas-card .gift-body p{font-size:13px}.atlas-card .gift-body h4{font-size:20px}.atlas-art-button{display:block;position:relative;width:100%;padding:0;border:0;background:transparent;cursor:pointer}.atlas-region{position:absolute;top:10px;left:10px;background:#2e3c30dd;color:#fff3d0;padding:5px 10px;border-radius:3px;font-size:11px}
+.atlas-card .atlas-detail-btn{background:#954735;color:#fff6e2;border-color:#954735}.atlas-card .gift-actions{justify-content:space-between}
+#gift-more{display:block;margin:20px auto 0;background:#fff7e3;border:1px solid #bfa06c;color:#8c4430;border-radius:6px;padding:10px 28px;cursor:pointer}
+.gift-atlas [hidden]{display:none!important}
+.gift-detail-dialog{background:#fff9ed;color:#453d31;border:1px solid #b69861;border-radius:17px;width:min(880px,94vw);max-width:none;max-height:90vh;padding:0;overflow:auto;box-shadow:0 24px 100px #19100655;position:fixed;margin:auto}
+.gift-detail-dialog::backdrop{background:#19231fcc;backdrop-filter:blur(4px)}
+.gift-modal-header{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(120deg,#f3e3c7,#fff6e7);padding:22px 28px;border-bottom:1px solid #d5be91}
+.gift-modal-header h2{font:500 clamp(27px,4vw,40px) var(--serif,serif);color:#903f2b;margin:4px 0}.gift-modal-header p{font-size:13px;color:#755c42;margin:0}
+.gift-modal-close{border:1px solid #b9a179;background:#fffaf0;color:#6b4935;font:28px/1 sans-serif;width:40px;height:40px;cursor:pointer;border-radius:50%}
+.gift-modal-content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:24px;padding:25px 28px}
+.gift-modal-visual .gift-art{border-radius:10px;box-shadow:0 8px 20px #4e392622}.gift-modal-visual small{display:block;margin-top:8px;color:#816c52;font-size:11px}
+.gift-modal-visual blockquote{font:500 22px/1.7 var(--serif,serif);color:#985039;margin:18px 0 0;padding:0 0 0 12px;border-left:2px solid #b69b6c}
+.gift-detail-part{margin:0 0 16px;padding:0;min-height:0;background:none;border:0}.gift-detail-part h3{font:600 19px/1.4 var(--serif,serif);color:#86503a;margin:0 0 6px}.gift-detail-part p{font:14px/1.75 system-ui,sans-serif;margin:0;color:#51483c}
+.gift-buyer{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px dashed #cdbb97}.gift-buyer strong{font-size:14px;color:#4c5948}.gift-buyer p{font-size:12px;margin-top:4px}.gift-buyer a{white-space:nowrap}.gift-map,.atlas-map{color:#97462f;font-size:12px;text-underline-offset:3px}.gift-buyers small,.gift-detail-source{font-size:11px;color:#7e6b52}.gift-detail-source{display:flex;gap:4px;flex-wrap:wrap}
+.gift-modal-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 28px;background:#f5e8d1;border-top:1px solid #d3b98a}
+.gift-modal-actions button{border:1px solid #b99965;border-radius:6px;background:#fff9ef;color:#854937;font-size:14px;padding:10px 12px;cursor:pointer}.gift-modal-actions .gift-collect-detail{background:#52694f;color:#fff9ea;border-color:#52694f}.gift-modal-actions .gift-ask-similar{background:#973f2d;color:#fff9ea;border-color:#973f2d}
+.gift-chat-cards{display:grid;gap:8px;margin:12px 0}.gift-chat-card{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:start;gap:11px;padding:9px;border:1px solid #bfa67d;background:#fff8e8;border-radius:9px}.gift-chat-card .gift-art{border-radius:5px}.gift-chat-card strong,.gift-chat-card small{display:block}.gift-chat-card p{font-size:12px;margin:5px 0}.gift-chat-card .gift-chat-link{display:inline-block;color:#963f30;background:none;border:0;text-decoration:underline;text-underline-offset:3px;font-size:12px;padding:2px 0;cursor:pointer}.gift-chat-atlas{font-size:13px;color:#97543a}
+.gift-atlas button:focus-visible,.gift-detail-dialog button:focus-visible,.gift-detail-dialog a:focus-visible,.gift-name-link:focus-visible{outline:2px solid #b26b40;outline-offset:3px}
+@media(max-width:1100px){.atlas-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.gift-rec-fields{grid-template-columns:1fr 1fr}.gift-rec-fields button{width:100%}}
+@media(max-width:630px){.atlas-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.atlas-card .gift-body{padding:10px}.atlas-card .gift-body h4{font-size:17px}.atlas-card .gift-body p{font-size:12px}.gift-rec-fields{grid-template-columns:1fr 1fr}.gift-rec-fields label:nth-child(3){grid-column:1/-1}.gift-rec-fields button{grid-column:1/-1}.gift-modal-content{grid-template-columns:1fr;padding:15px}.gift-modal-visual .gift-art{max-width:280px;margin:0 auto}.gift-modal-header,.gift-modal-actions{padding:14px}.gift-modal-visual blockquote{font-size:18px}.gift-rec-copy h4{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.gift-card:hover{transform:none}}
+
+/* V29: Atlas occupies the full journal width, before both video cards. */
+#passport .v6-passport-grid>#gift-atlas{grid-column:1/-1;margin:0;min-width:0;}

@@ -1,0 +1,133 @@
+/* Museum editorial paper palette. Local, generated artwork is decorative,
+   never used as documentation of a historical site or a catalogue specimen. */
+:root {
+ --museum-paper:#f6eddb;--museum-ivory:#fffaf0;--museum-ink:#382a20;
+ --museum-red:#803827;--museum-bronze:#b18950;--museum-jade:#4f6b59;
+ --museum-line:#d6bf98;
+ --museum-city:url('./competition-art/changan-scroll.webp');
+ --museum-relic:url('./competition-art/collection-scroll.webp');
+ --museum-food:url('./competition-art/food-scroll.webp');
+}
+body {
+ background:radial-gradient(ellipse at top,#fff8e7 0%,#f3e2c6 70%,#eee0c7 100%);
+ color:var(--museum-ink);
+}
+body>.topbar {background:#fff8ebf5;border-bottom:1px solid #cba974;box-shadow:0 4px 24px #65452416}
+body>.topbar .brand-copy strong{color:#743325}
+body>.topbar .nav-links a[aria-current=page]{box-shadow:inset 0 -2px #986a3b;background:#f1e3cb}
+body>.topbar .nav-links a:hover{background:#f3e7d2}
+body main>.hero {background-image:var(--museum-city);background-size:cover;background-position:center right}
+body main>.hero::before{background-image:linear-gradient(90deg,#f8ebcf26,transparent 48%),url('../xixi-assets/blossom.webp');background-position:center,left bottom;background-size:cover,160px auto;background-repeat:no-repeat}
+body main>.hero .hero-inner .hero-lede{color:#624a35}
+body main>.hero h1{letter-spacing:.06em;text-shadow:0 3px 12px #fff4dd;line-height:1.08}
+body main>.hero .hero-cta .button-primary{box-shadow:0 8px 25px #53271327}
+body main>.intro-strip {border-top:1px solid #d6b88a;border-bottom:1px solid #d6b88a;background:linear-gradient(90deg,#efe0c5,#fff4df 46%,#efdfc1)}
+/* Every main module has a panoramic, carefully faded paper background instead of a flat fill.
+   A theme-specific drawing is strongest in the top-right; article cards remain opaque. */
+body main>.scroll-discovery,
+body[data-page-view] main>#places,body[data-page-view] main>#food,
+body[data-page-view] main>#heritage,body[data-page-view] main>#itinerary,
+body[data-page-view] main>#practical,body[data-page-view] main>#passport,
+body[data-page-view] main>#saved,body[data-page-view] main>#360-viewer{
+ --chapter-art:var(--museum-city);
+ color:var(--museum-ink);
+ background-color:var(--museum-paper);
+ background-image:linear-gradient(180deg,transparent 0px,#f6eddb14 230px,#f6eddbc9 570px,#f6eddb 780px),
+  linear-gradient(90deg,#fbf3e5f4 0%,#fbf3e5e8 29%,#fbf3e59c 56%,#fbf3e51c 82%),
+  var(--chapter-art), url('../xixi-assets/paper.webp');
+ background-size:100% 100%,100% 100%,min(100%,1660px) auto,auto;
+ background-position:top center,top center,top right,center;
+ background-repeat:no-repeat,no-repeat,no-repeat,repeat;
+ border-top:1px solid #e2cda8;
+}
+body[data-page-view="culturalRelic"] main>#places,body[data-page-view="heritage"] main>#heritage {--chapter-art:var(--museum-relic)}
+body[data-page-view="food"] main>#food {--chapter-art:var(--museum-food)}
+body[data-page-view] main>#360-viewer {--chapter-art:var(--museum-city);background-image:linear-gradient(180deg,#f7eddca6,#f7eddc 540px),var(--chapter-art);background-size:100% 100%,min(100%,1660px) auto;background-repeat:no-repeat;background-position:top right}
+body[data-page-view] main>.section>.wrap>.section-head,
+body[data-page-view] main>#practical>.wrap>.section-head,
+body[data-page-view] main>#places>.wrap>.section-head{padding:24px 0 20px;margin-bottom:18px;min-height:175px}
+body[data-page-view] main>.section h2,body[data-page-view] main>#passport h2{color:var(--museum-red);font-weight:500;text-shadow:0 1px 0 #fff9eb}
+body[data-page-view] main>.section .kicker,body[data-page-view] main>.section-head .kicker{color:#85653f}
+body[data-page-view] main>.section .section-desc{color:#604c37}
+body[data-page-view] main>.section .section-head h2{font-size:clamp(32px,3.9vw,58px)}
+body[data-page-view] main>#places .section-head h2::after,body[data-page-view] main>#practical .section-head h2::after{width:74px;height:3px;background:linear-gradient(90deg,#a64c36,#caa76d)}
+body[data-page-view] main>.section .filter-row button,body[data-page-view] main>.section .search-box input{box-shadow:0 2px 8px #7254310d}
+body[data-page-view] #places .v7-time,
+body[data-page-view] #places #360-viewer,
+body[data-page-view] #places .place-card,
+body[data-page-view] #places .relic-card,
+body[data-page-view] #food .food-card,
+body[data-page-view] #heritage .heritage-card,
+body[data-page-view] #heritage .heritage-video,
+body[data-page-view] #itinerary .route-form,
+body[data-page-view] #practical .practical-item,
+body[data-page-view] #passport .v6-journal,
+body[data-page-view] .mc-section,
+body[data-page-view] .hg-workshop {
+ background-color:#fffaf0f8;border-color:#d3ba90;
+ box-shadow:0 9px 30px #62483211,0 2px 6px #62483208;
+}
+body[data-page-view] #places .v7-time {background-image:linear-gradient(135deg,#fffaf1f9,#f9ebd3);border-radius:18px;padding:clamp(14px,2.2vw,30px)}
+body[data-page-view] #places .place-card:hover,
+body[data-page-view] #places .relic-card:hover,
+body[data-page-view] #food .food-card:hover{box-shadow:0 13px 34px #62483226}
+body[data-page-view] #places .place-card .place-photo,
+body[data-page-view] #places .relic-card .place-photo{border-bottom:3px solid #d1af70}
+body[data-page-view] #food .food-aside,
+body[data-page-view] #heritage .heritage-layout>div:first-child{min-width:0}
+body[data-page-view] #passport .v6-passport-intro{padding:25px 0 30px}
+body main>.scroll-discovery{padding-top:clamp(38px,5vw,80px);background-image:linear-gradient(180deg,#faf0df60 0%,#faf0df70 240px,#f6eddb 780px),linear-gradient(90deg,#faf0dfaa,#faf0df3b),var(--museum-city),url('../xixi-assets/paper.webp')}
+.scroll-discovery .scroll-heading h2 {font-size:clamp(34px,4.2vw,59px);font-weight:500;color:#753220;text-shadow:0 2px #fff8e8}
+.scroll-discovery .scroll-heading p{color:#65482e}
+.scroll-discovery .scroll-heading>span{color:#83623a}
+.scroll-chapters a{isolation:isolate;overflow:hidden;justify-content:flex-end;min-height:216px;gap:7px;background:#fff9ec;border-radius:12px;padding:22px 10px 18px;box-shadow:0 9px 22px #6248321a;--chapter-img:var(--museum-city)}
+.scroll-chapters a::before{content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:54%;background:linear-gradient(180deg,#30251700 20%,#f9efd300 60%,#fff9ec),var(--chapter-img) 78% center/cover;border-bottom:0}
+.scroll-chapters a:nth-child(2){--chapter-img:var(--museum-relic)}
+.scroll-chapters a:nth-child(3){--chapter-img:url('../xixi-assets/opera-stage.webp')}
+.scroll-chapters a:nth-child(4){--chapter-img:var(--museum-food)}
+.scroll-chapters a:nth-child(4)::before{background-position:right bottom}
+.scroll-chapters a:nth-child(5){--chapter-img:url('../xixi-assets/city.webp')}
+.scroll-chapters a .chapter-symbol{width:47px;height:47px;background:#fff4dc;box-shadow:0 4px 18px #4b322e26;border-color:#b88951;color:#8e4732;font-size:22px}
+.scroll-chapters a strong{font-size:21px;color:#723526}
+.scroll-chapters a small{font-size:11px;color:#72604a}
+.scroll-chapters a.chapter-passport{background:linear-gradient(155deg,#a54e37,#752c22);--chapter-img:var(--museum-city);box-shadow:0 9px 22px #753f2c38}
+.scroll-chapters a.chapter-passport::before{background-image:linear-gradient(0deg,#842f24, #7430221a 80%),var(--chapter-img)}
+.scroll-chapters a.chapter-passport strong,.scroll-chapters a.chapter-passport small{color:#ffebc7}
+.scroll-chapters a .chapter-arrow{z-index:1;color:#84462d;background:#fff8e2cc;border-radius:50%;padding:3px 6px}
+.scroll-feature{background:linear-gradient(110deg,#fffaf1f5,#f3e4c6f5),var(--museum-city) 100% center/cover;box-shadow:0 10px 28px #67472d16}
+.guide-entry{display:grid;grid-template-columns: minmax(190px,.8fr) minmax(0,1.4fr);align-items:center;gap:22px;margin:22px 0 4px;padding:20px 24px;border:1px solid #c8ab79;border-radius:14px;background:linear-gradient(115deg,#3f5549,#29443c);color:#fff0d3;box-shadow:0 10px 28px #34483a23}
+.guide-entry-heading{display:flex;gap:12px;align-items:center}
+.guide-entry-heading img{width:70px;height:70px;object-fit:contain;flex-shrink:0}
+.guide-entry h3{font:500 26px/1.2 var(--serif,serif);margin:3px 0 4px;color:#fff1d7}
+.guide-entry p{margin:0;line-height:1.6;font-size:12px;color:#ecdfc2}
+.guide-entry-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:9px}
+.guide-entry button{font:inherit;font-size:13px;min-height:40px;cursor:pointer;border:1px solid #c6b17a;color:#fff4d9;background:#ffffff0d;border-radius:7px;padding:8px 13px;transition:background .18s}
+.guide-entry button:hover,.guide-entry button:focus-visible{background:#f5dfac;color:#31463b}
+.guide-discovery{display:grid;gap:8px;margin-top:14px;padding:12px;border:1px solid #d6c09a;border-radius:11px;background:#f9f2e0;color:#624633}
+.guide-discovery h4{font:600 15px var(--serif,serif);margin:0;color:#824936}
+.guide-target{display:grid;gap:8px;padding:10px;border:1px solid #e2d1b4;border-radius:8px;background:#fffdf5}
+.guide-target-label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px}
+.guide-target-label strong{font-size:13px;color:#624330}.guide-target-label small{font-size:10px;color:#766344}
+.guide-actions,.guide-plan-links{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.guide-plan-links{margin-top:6px}
+.guide-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none!important;white-space:normal;border:1px solid #ccba98;border-radius:5px;padding:6px 9px;font:500 12px/1.4 var(--sans, sans-serif);color:#78513a;background:#fffaf0;cursor:pointer;min-height:32px}
+.guide-link.guide-primary{background:#8b4937;color:#fff9e9;border-color:#8b4937}
+.guide-link:hover{background:#eedcbd;color:#5e3d2a}.guide-link:disabled{opacity:.65;cursor:default}
+.guide-link:focus-visible,.guide-entry button:focus-visible{outline:2px solid #c49b5f;outline-offset:2px}
+.guide-disclaimer{font-size:11px;line-height:1.6;margin:0;color:#725845}
+.guide-receipt{margin-top:10px;border-top:1px dashed #ccbda1;padding-top:9px;font-size:11px;color:#6c614b}
+.guide-receipt summary{cursor:pointer;color:#496553;font-weight:600}
+.guide-receipt ol{padding-left:20px;margin:8px 0;line-height:1.7}
+.guide-receipt p{font-size:11px;margin:8px 0}
+@media(max-width:1000px){.scroll-chapters a{min-height:180px}.guide-entry{grid-template-columns:1fr;gap:12px}.guide-entry-actions{justify-content:flex-start}}
+@media(max-width:640px){
+ body main>.scroll-discovery,body[data-page-view] main>.section{background-size:100% 100%,100% 100%,auto 360px,auto;background-position:top center,top center,top right,center}
+ body[data-page-view] main>.section>.wrap>.section-head{padding:9px 0 12px;min-height:0}
+ body[data-page-view] main>.section .section-desc{color:#553b29}
+ .scroll-chapters a{min-height:145px;padding:12px 7px 11px;gap:3px}
+ .scroll-chapters a .chapter-symbol{width:37px;height:37px;font-size:19px}
+ .scroll-chapters a strong{font-size:17px}.scroll-chapters a small{font-size:10px}
+ .guide-entry{padding:14px;gap:10px}.guide-entry h3{font-size:21px}.guide-entry-heading img{width:52px;height:52px}
+ .guide-entry button{font-size:12px;padding:7px 9px}
+}
+@media(prefers-reduced-motion:reduce){.guide-entry button,.scroll-chapters a{transition:none}}

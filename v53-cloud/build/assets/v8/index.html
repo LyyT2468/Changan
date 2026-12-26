@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>长安云游 · 一眼千年</title>
+<script>
+(()=>{const p=new URLSearchParams(location.search);if(p.get('embed')==='scan'||p.get('legacy')==='1'||window.self!==window.top)return;
+ const target=location.hash.slice(1),routes={museum:['places','gallery'],panos:['places','gallery'],tickets:['places','tickets'],scan:['culturalRelic','scan'],notes:['passport','journal']},r=routes[target]||routes.museum;
+ const url=new URL('../长安一眼千年.html',location.href);url.searchParams.set('page',r[0]);url.searchParams.set('cloud',r[1]);url.searchParams.set('v','17');location.replace(url.href)})();
+</script>
+<link rel="stylesheet" href="cloud.css"><script>if(new URLSearchParams(location.search).get("embed")==="scan")document.documentElement.classList.add("embedded-scan")</script><style>.embedded-scan header{display:none}.embedded-scan body{background:transparent}.embedded-scan main{width:100%;max-width:none;padding:0;margin:0}.embedded-scan #scan .banner{display:none}.embedded-scan #scan .scanbox{gap:14px}.embedded-scan #scan .panel{padding:18px}.embedded-scan #scan .preview,.embedded-scan #scan .preview img{height:230px}.embedded-scan #toast{bottom:10px}</style>
+<script src="/album.js"></script>
+<script defer src="bridge.js?v=45"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header><div class="mast">
+<a class="logo" href="/"><i>長安</i> 长安云游</a>
+<nav aria-label="云游导航"><a href="#museum">三维展厅</a><a href="#tickets">门票与演出</a><a href="#panos">实景漫游</a><a href="#scan">慧眼识文物</a><a href="#notes">旅行手账</a></nav>
+<a href="/长安一眼千年.html" id="back">返回主站　↗</a>
+</div></header>
+<main>
+<section id="museum">
+<div class="heading">
+<div><small>01　/　云上博物馆</small><h1>掌上长安</h1></div>
+<div class="filters" id="categories"><button data-group="places" aria-pressed="true">古迹与场景　6</button><button data-group="relics" aria-pressed="false">馆藏文物　21</button></div>
+</div>
+<div class="gallery">
+<div class="stage">
+ <div id="canvas" aria-label="三维展品，拖动旋转，滚轮或双指缩放"></div>
+ <div id="load" role="status">正在布展…</div>
+ <div class="caption"><span id="idx"></span>　/　<span id="piece"></span></div>
+ <button id="expand" aria-label="展开或收起展厅">展开　⛶</button>
+ <div class="tools">
+ <button id="spin">环绕</button><button id="front">正面</button><button id="over">俯瞰</button><button id="closer" aria-label="放大">＋</button><button id="out" aria-label="缩小">－</button><button id="reset">复位</button>
+ </div>
+</div>
+<aside><div class="frame"><img id="ref" alt="参考照片"><span id="photoLabel">实景对照</span></div>
+<div class="info"><small id="period"></small><h2 id="title">西安城墙</h2><p id="look"></p><p class="hint">拖动旋转 · 滚轮或双指缩放</p><p class="hint" id="model-note">本地三维示意，细部与比例有艺术化处理。</p><label class="btn model-import">导入授权 GLB 模型<input id="model-file" type="file" accept=".glb,model/gltf-binary"></label><div class="row" id="actions"></div></div>
+</aside>
+</div>
+<div class="tray"><button id="prev" aria-label="上一件">←</button><div id="strip"></div><button id="next" aria-label="下一件">→</button></div>
+</section>
+<section hidden id="tickets">
+<div class="banner ticket"><small>02　/　门票与演出</small><h1>长安有约</h1><p>前往去哪儿旅行查看开放安排、余票及场次。预约和支付均在对方平台完成。</p></div>
+<div class="bar"><div class="filters" id="types"><button aria-pressed="true">全部</button><button>古迹景区</button><button>演出剧场</button></div><input type="search" id="query" placeholder="搜索景点或演出" aria-label="搜索景点或演出"></div>
+<div id="ticketCards" class="grid"></div>
+</section>
+<section hidden id="panos">
+<div class="banner pano"><small>03　/　实景漫游</small><h1>站在长安街头</h1><p>打开 360Cities 的实拍全景，按住画面拖动，环顾四周。浏览需要联网。</p></div>
+<div class="grid" id="panoCards"></div>
+</section>
+<section hidden id="scan">
+<div class="banner scan"><small>04　/　文物影像</small><h1>慧眼识文物</h1><p>从器形与纹饰出发，寻找相似的馆藏。</p></div>
+<div class="scanbox">
+<div><div class="preview"><img id="preview" src="/v8/previews/43.webp" alt="鸳鸯莲瓣纹金碗示例"><span id="sample">示意 · 鸳鸯莲瓣纹金碗</span></div>
+<div class="row"><label class="btn">选择照片<input type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/bmp" id="file"></label><label class="btn">拍照<input type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/bmp" id="camera" capture="environment"></label><button id="go" class="primary">开始识别</button></div></div>
+<div class="panel"><small>西西　/　观物笔记</small><h2>识别结果</h2><p id="result" role="status">请选择一张照片，再点击开始识别。</p><div id="matches" class="row"></div><p class="hint">支持 JPG、PNG 和 WebP，原图最大 20 MB，本机会转为最长边不超过 1920 像素的 JPEG。点击识别后，图片会发往已配置的百炼视觉模型。结果仅供参考。</p><button id="browse">浏览全部三维藏品　→</button></div>
+</div>
+</section>
+<section hidden id="notes">
+<div class="banner notes"><small>05　/　旅行手账</small><h1>我的长安记忆</h1><p>收好钟楼的夜色，也记下街巷里的热汤。手账保存在当前浏览器。</p></div>
+<div class="bar"><h2>沿途收藏</h2><button onclick="window.print()">打印手账 / PDF</button></div>
+<div id="journal"></div>
+<div class="bar"><textarea id="note" maxlength="600" rows="3" placeholder="今天在长安遇见了什么？" aria-label="手账内容"></textarea><button class="primary" id="save">写入手账</button></div>
+<h2 class="noprint">风味贴纸</h2><div id="food" class="grid noprint"></div>
+</section>
+</main>
+<dialog id="planner"><form id="form"><small>旅行手账　/　出行计划</small><h2 id="dest"></h2><label>日期<input type="date" id="date" required></label><label>人数<input type="number" min="1" max="20" value="1" id="count" required></label><p>仅记入手账，余票和预订请在去哪儿确认。</p><div class="row"><button id="cancel" type="button">取消</button><button class="primary">保存计划</button></div></form></dialog>
+<div id="toast" role="status"></div>
+</body></html>

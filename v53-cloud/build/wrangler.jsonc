@@ -1,0 +1,13 @@
+{
+  "name": "changan1000",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-01-01",
+  "assets": {
+    "directory": "./assets",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "workers_dev": true
+}

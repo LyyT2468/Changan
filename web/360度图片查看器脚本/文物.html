@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D 星空大唐芙蓉园展示</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #000; 
+            cursor: grab;
+        }
+        body:active {
+            cursor: grabbing;
+        }
+    </style>
+</head>
+<body>
+    
+
+    <style>.gesture-host{position:fixed;z-index:10;bottom:8px;right:10px;background:#11222fde;color:#ffe3a4;display:flex;align-items:center;gap:6px;padding:5px;border-radius:8px}.gesture-host button{color:inherit;border:1px solid #efca8b;background:none;border-radius:4px;padding:6px}.gesture-video{display:none}.gesture-video.is-active{display:block;width:48px;transform:scaleX(-1)}</style>
+ <script src="/vendor/vue.global.prod.js"></script><script type="module">
+        import * as THREE from '../vendor/three.module.js';
+        import { OrbitControls } from '../vendor/OrbitControls.js';
+
+        // --- 1. 初始化场景 ---
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+        
+        // 【核心修改 1】拉近相机！从 18 拉近到 13
+        camera.position.set(0, 0, 16);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        document.body.appendChild(renderer.domElement);
+
+        // --- 2. 星空背景 ---
+        const textureLoader = new THREE.TextureLoader();
+        
+        const starsGeometry = new THREE.BufferGeometry();
+        const starsCount = 5000;
+        const starsPositions = new Float32Array(starsCount * 3);
+        for (let i = 0; i < starsCount * 3; i += 3) {
+            starsPositions[i] = (Math.random() - 0.5) * 150;
+            starsPositions[i+1] = (Math.random() - 0.5) * 150;
+            starsPositions[i+2] = (Math.random() - 0.5) * 150;
+        }
+        starsGeometry.setAttribute('position', new THREE.BufferAttribute(starsPositions, 3));
+        const starCanvas = document.createElement('canvas');
+        starCanvas.width = 16; starCanvas.height = 16;
+        const ctx = starCanvas.getContext('2d');
+        const gradient = ctx.createRadialGradient(8, 8, 0, 8, 8, 8);
+        gradient.addColorStop(0, 'rgba(255,255,255,1)');
+        gradient.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = gradient; ctx.fillRect(0, 0, 16, 16);
+        const starTexture = new THREE.CanvasTexture(starCanvas);
+        
+        const starsMaterial = new THREE.PointsMaterial({
+            size: 0.6, map: starTexture, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false
+        });
+        const stars = new THREE.Points(starsGeometry, starsMaterial);
+        scene.add(stars);
+
+        // --- 3. 鼠标控制 ---
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 1.2;
+        controls.enableRotate = true;
+        controls.enableZoom = true;
+        controls.enablePan = true;
+ import('../v34/orbit.js').then(m=>m.attach(camera,controls));
+        
+        // 缩放范围也相应调整，允许你拉得更近
+        controls.minDistance = 5; 
+        controls.maxDistance = 25;
+        controls.target.set(0, 0, 0);
+
+        renderer.domElement.addEventListener('mousedown', () => { controls.autoRotate = false; });
+        renderer.domElement.addEventListener('mouseup', () => { controls.autoRotate = true; });
+        window.addEventListener('mouseup', () => { controls.autoRotate = true; });
+
+        // --- 4. 加载图片 ---
+        // 【核心修改 2】半径稍微拉宽到 9.0，给变大的图片留出呼吸空间
+        const radius = 9.0; 
+        const count = 8;       
+        
+        let imagePaths = [
+            '../传智杯图片收集/文物/八棱鎏金金杯/1792813115966.png', 
+            '../传智杯图片收集/文物/鎏金海兽水波纹银碗/1792814027116.png', 
+            '../传智杯图片收集/文物/葡萄花鸟纹银香囊/1792813729383.png', 
+            '../传智杯图片收集/文物/秦藩王彩绘仪仗陶俑兵阵/1792814373055.png', 
+            '../传智杯图片收集/文物/三彩骆驼载乐俑/1792813785366.png', 
+            '../传智杯图片收集/文物/铁芯鎏金铜龙/1792813814350.png', 
+            '../传智杯图片收集/文物/耀州窑青釉提梁倒灌壶/1792813958405.png', 
+            '../传智杯图片收集/文物/鸳鸯莲瓣纹金碗/1792813779898.png'
+        ];
+        const ids=[24, 29, 35, 36, 37, 39, 42, 43];
+        imagePaths=await Promise.all(imagePaths.map(async (url,i)=>{
+          try{if((await fetch(url,{method:'HEAD'})).ok)return url}catch{}
+          return '/v8/previews/'+ids[i]+'.webp'
+        }));
+
+
+        for (let i = 0; i < count; i++) {
+            const angle = (i / count) * Math.PI * 2;
+            
+            const texture = textureLoader.load(imagePaths[i]);
+            
+            const material = new THREE.MeshBasicMaterial({
+                map: texture,
+                side: THREE.DoubleSide, 
+                transparent: true,      
+                alphaTest: 0.05,        
+                depthWrite: true        
+            });
+
+            const geometry = new THREE.PlaneGeometry(1, 1); 
+            const card = new THREE.Mesh(geometry, material);
+            
+            // 【核心修改 3】图片最大尺寸从 4.0 放大到 5.8
+            textureLoader.load(imagePaths[i], (tex) => {
+                const aspect = tex.image.width / tex.image.height;
+                const maxSize = 5.8; 
+                let baseWidth, baseHeight;
+                
+                if (aspect > 1) {
+                    baseWidth = maxSize;
+                    baseHeight = maxSize / aspect;
+                } else {
+                    baseHeight = maxSize;
+                    baseWidth = maxSize * aspect;
+                }
+                
+                card.geometry.dispose(); 
+                card.geometry = new THREE.PlaneGeometry(baseWidth, baseHeight);
+            });
+
+            // 排列成圆环
+            const x = Math.sin(angle) * radius;
+            const z = Math.cos(angle) * radius;
+            card.position.set(x, 0, z); 
+            card.rotation.y = angle; 
+
+            scene.add(card);
+        }
+
+        // --- 5. 动画循环 ---
+        const clock = new THREE.Clock();
+        function animate() {
+            const elapsedTime = clock.getElapsedTime();
+            controls.update(); 
+
+            stars.rotation.y = elapsedTime * 0.02;
+            
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // --- 窗口大小自适应 ---
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>

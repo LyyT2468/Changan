@@ -1,0 +1,119 @@
+html {
+    background: transparent;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#game-container {
+    position: relative;
+    width: min(400px, 100vw);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15); /* 加点阴影，更有立体感 */
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(18, 23, 20, 0.3);
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: transparent;
+}
+
+.ui-layer {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    color: #fffaf1;
+    pointer-events: none;
+}
+
+.ui-layer h1 { margin: 0; font-size: 22px; text-shadow: 0 1px 5px rgba(0,0,0,0.8);}
+.ui-layer p { font-size: 13px; color: rgba(255,250,241,0.9); text-shadow: 0 1px 4px rgba(0,0,0,0.8); }
+
+#start-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(18, 23, 20, 0.28);
+}
+
+#start-overlay.hidden { display: none; }
+
+.start-content {
+    width: 80%;
+    padding: 25px 20px;
+    border-radius: 20px;
+    background: rgba(247, 245, 239, 0.96);
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.start-content h2 { margin: 0 0 8px; color: #20251f; }
+.start-content p { margin: 0 0 18px; color: #73766e; font-size: 14px; }
+
+#result-modal {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(4px); /* 毛玻璃效果 */
+}
+
+#result-modal.hidden { display: none; }
+
+.modal-content {
+    background: white;
+    padding: 25px 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 80%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.modal-content h2 { margin-top: 0; color: #ff6b6b; }
+
+.xixi-reply {
+    display: flex;
+    align-items: flex-start;
+    background: #f0f8ff;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 20px 0;
+    text-align: left;
+    border-left: 4px solid #66b3ff;
+}
+
+.xixi-reply p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #333;
+}
+
+button {
+    background: #a8342b;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+button:hover { transform: scale(1.05); background: #79271f; }

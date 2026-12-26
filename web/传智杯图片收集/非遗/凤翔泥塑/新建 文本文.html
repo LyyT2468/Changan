@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D 鼠标可移动图片轮换</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        /* 提示文字，可选 */
+        .info {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            background: rgba(0,0,0,0.5);
+            padding: 8px 16px;
+            border-radius: 20px;
+            pointer-events: none;
+            z-index: 100;
+            backdrop-filter: blur(5px);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="info">鼠标拖动旋转视角 | 滚轮缩放</div>
+
+    <!-- 引入 Three.js 核心库和扩展库 -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "../../../..//360度图片查看器脚本/three.module.js",
+                "three/addons/": "../../../..//360度图片查看器脚本/"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+        // --- 初始化场景、相机、渲染器 ---
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x111122); // 深色星空背景
+        
+        // 透视相机
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(0, 2, 12);
+        camera.lookAt(0, 0, 0);
+
+        // WebGL渲染器
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        renderer.shadowMap.enabled = false; // 本示例不需要阴影
+        document.body.appendChild(renderer.domElement);
+
+        // CSS2渲染器用于显示文本标签（可选，但为了更像图片轮换，这里用于图片下方的文字）
+        const labelRenderer = new CSS2DRenderer();
+        labelRenderer.setSize(window.innerWidth, window.innerHeight);
+        labelRenderer.domElement.style.position = 'absolute';
+        labelRenderer.domElement.style.top = '0px';
+        labelRenderer.domElement.style.left = '0px';
+        labelRenderer.domElement.style.pointerEvents = 'none'; // 让标签不阻挡鼠标操作
+        document.body.appendChild(labelRenderer.domElement);
+
+        // --- 控制器 (支持鼠标拖动旋转、缩放) ---
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;       // 启用惯性
+        controls.dampingFactor = 0.05;
+        controls.autoRotate = true;         // 自动旋转
+        controls.autoRotateSpeed = 1.5;     // 自动旋转速度
+        controls.enableZoom = true;
+        controls.zoomSpeed = 1.0;
+        controls.enablePan = false;         // 禁用平移，保持焦点在中心
+        controls.maxPolarAngle = Math.PI / 2; // 限制垂直角度，避免看到背后空白
+        controls.minDistance = 5;
+        controls.maxDistance = 20;
+        controls.target.set(0, 0, 0);
+
+        // --- 灯光 (为了让图片颜色更鲜艳，使用环境光和平行光) ---
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.8);
+        scene.add(ambientLight);
+
+        const dirLight = new THREE.DirectionalLight(0xffffff, 0.6);
+        dirLight.position.set(1, 2, 1);
+        scene.add(dirLight);
+
+        // 背光补充
+        const backLight = new THREE.DirectionalLight(0xffffff, 0.4);
+        backLight.position.set(-1, -1, -1);
+        scene.add(backLight);
+
+        // 添加一些星星效果 (小粒子)
+        const starsGeometry = new THREE.BufferGeometry();
+        const starsCount = 2000;
+        const starPositions = new Float32Array(starsCount * 3);
+        for (let i = 0; i < starsCount * 3; i += 3) {
+            starPositions[i] = (Math.random() - 0.5) * 200;
+            starPositions[i+1] = (Math.random() - 0.5) * 200;
+            starPositions[i+2] = (Math.random() - 0.5) * 200;
+        }
+        starsGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+        const starsMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 0.15, transparent: true });
+        const stars = new THREE.Points(starsGeometry, starsMaterial);
+        scene.add(stars);
+
+        // --- 创建图片轮换的核心部分 ---
+        // 为了效果更好，我们创建一个圆环形的图片展示，环绕中心。
+        // 使用 CSS2DObject 来呈现图片？但图片用CSS2D会失去透视？ 为了真正的3D透视，我们使用平面网格 + CanvasTexture 或者 Sprite。
+        // 但是 Sprite 总是面向相机，不能体现环绕的3D感，所以最好使用平面几何体，并让它们环绕在圆柱面上。
+        // 为了图片显示清晰，我们使用 Canvas 绘制图片纹理，但更简单的是直接使用图片URL创建纹理。
+        // 但考虑到跨域和图片可用性，我们可以用 Canvas 绘制一些彩色卡片来模拟图片，并显示文字。
+        // 这样代码可以独立运行，无需外部图片。如果用户想用自己的图片，替换纹理加载部分即可。
+
+        // 设置参数
+        const radius = 3.5;          // 圆环半径
+        const count = 8;             // 图片数量
+        const cardWidth = 1.8;       // 卡片宽度
+        const cardHeight = 1.2;      // 卡片高度
+
+        // 存储卡片网格的数组
+        const cards = [];
+
+        // 循环创建卡片
+        for (let i = 0; i < count; i++) {
+            // 计算角度，均匀分布
+            const angle = (i / count) * Math.PI * 2;
+            
+            // 创建 Canvas 用于绘制卡片内容
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+
+            // 绘制渐变背景
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            const hue = (i / count) * 360;
+            gradient.addColorStop(0, `hsl(${hue}, 80%, 60%)`);
+            gradient.addColorStop(1, `hsl(${hue + 40}, 80%, 40%)`);
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // 绘制一个边框
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = 20;
+            ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+
+            // 绘制一个大大的数字或图标
+            ctx.font = 'bold 180px "Segoe UI", Arial, sans-serif';
+            ctx.fillStyle = 'rgba(255,255,255,0.9)';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(i + 1, canvas.width / 2, canvas.height / 2 - 20);
+
+            // 绘制小文字
+            ctx.font = 'bold 60px "Segoe UI", Arial, sans-serif';
+            ctx.fillStyle = 'rgba(255,255,255,0.8)';
+            ctx.fillText('图片 ' + (i + 1), canvas.width / 2, canvas.height / 2 + 120);
+
+            // 创建纹理
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.needsUpdate = true; // 确保纹理更新
+
+            // 创建材质，使用双面渲染以便从背面也能看到
+            const material = new THREE.MeshStandardMaterial({
+                map: texture,
+                side: THREE.DoubleSide,
+                emissive: new THREE.Color(0x222222), // 稍微自发光，让颜色更鲜艳
+                roughness: 0.3,
+                metalness: 0.1
+            });
+
+            // 创建平面几何体
+            const geometry = new THREE.PlaneGeometry(cardWidth, cardHeight);
+
+            // 创建网格
+            const card = new THREE.Mesh(geometry, material);
+
+            // 计算位置：在圆环上
+            const x = Math.sin(angle) * radius;
+            const z = Math.cos(angle) * radius;
+            card.position.set(x, 0, z);
+
+            // 旋转卡片使其面向圆心（即朝向圆心的方向），因为默认平面朝Z轴正方向，我们需要调整
+            // 方法：让卡片朝向圆心 (0,0,0) 的方向。使用 lookAt 即可。
+            card.lookAt(0, 0, 0); // 直接让卡片面向圆心
+
+            // 可选：添加一个小偏移让卡片稍微外倾？ 不需要，lookAt已经让它面向圆心，在圆环上看起来就是竖着的，正好对着中心。
+            // 为了让卡片稍微倾斜一点更自然？可以加一点旋转，但保持简单。
+
+            scene.add(card);
+            cards.push(card);
+
+            // 在卡片下方或上方添加一个CSS2D文字标签（可选，但卡片本身已经有文字，可以不加）
+            // 为了增强效果，我们可以添加一个小的发光点或者线条？跳过。
+        }
+
+        // 添加一些连接线？ 或者添加一个中心的小球体装饰
+        const centerSphere = new THREE.Mesh(
+            new THREE.SphereGeometry(0.15, 16, 16),
+            new THREE.MeshStandardMaterial({ color: 0xffaa00, emissive: 0x442200 })
+        );
+        scene.add(centerSphere);
+
+        // 添加环绕的虚线圆环装饰
+        const ringGeometry = new THREE.TorusGeometry(radius, 0.02, 16, 100);
+        const ringMaterial = new THREE.MeshStandardMaterial({ color: 0x88aaff, emissive: 0x224466 });
+        const ring = new THREE.Mesh(ringGeometry, ringMaterial);
+        ring.rotation.x = Math.PI / 2;
+        scene.add(ring);
+
+        // 再添加一个稍大的透明环
+        const ring2Geometry = new THREE.TorusGeometry(radius + 0.2, 0.01, 16, 100);
+        const ring2Material = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x446688, transparent: true, opacity: 0.3 });
+        const ring2 = new THREE.Mesh(ring2Geometry, ring2Material);
+        ring2.rotation.x = Math.PI / 2;
+        scene.add(ring2);
+
+        // --- 动画循环 ---
+        let clock = new THREE.Clock();
+
+        function animate() {
+            const delta = clock.getDelta();
+            const elapsedTime = performance.now() / 1000; // seconds
+
+            // 让卡片稍微浮动？可以给每个卡片增加微小的正弦波动，增加生动感
+            cards.forEach((card, index) => {
+                // 原位置是固定圆环，我们可以让每个卡片绕Y轴轻微摆动？但可能会与lookAt冲突。
+                // 简单点：让卡片在Y轴上有微小浮动
+                // 保存初始Y位置？为了简单，我们不在动画中修改位置，因为lookAt需要位置固定。
+                // 所以这里不做动态位置变化，保持稳定。
+                
+                // 但我们可以让卡片自转？不，自转会导致面向错乱。
+                // 保持静态，但我们让卡片周围的纹理旋转？不。
+                // 可以稍微改变卡片的颜色？不。
+            });
+
+            // 自动旋转由 OrbitControls 的 autoRotate 控制，我们只需更新 controls
+            controls.update();
+
+            // 星星缓慢旋转
+            stars.rotation.y += 0.0001;
+            stars.rotation.x += 0.00005;
+
+            // 渲染 WebGL 内容
+            renderer.render(scene, camera);
+            
+            // 渲染 CSS2D 标签 (如果有的话)
+            labelRenderer.render(scene, camera);
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // --- 窗口大小自适应 ---
+        window.addEventListener('resize', onWindowResize, false);
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            labelRenderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        // 提示：如果你想使用自己的图片，可以替换上面创建 Canvas 纹理的部分，改为加载图片纹理。
+        // 例如:
+        // const textureLoader = new THREE.TextureLoader();
+        // const texture = textureLoader.load('你的图片URL');
+        // 然后使用该 texture 创建材质。
+        // 注意跨域问题，如果图片来自其他域，需要服务器设置CORS。
+    </script>
+</body>
+</html>

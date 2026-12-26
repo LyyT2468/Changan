@@ -1,0 +1,135 @@
+/* A single continuous scenic backdrop behind the original content.
+   Local decorative illustration, not a historical photograph or reconstruction. */
+html { background: #f0dfc1; }
+body {
+  position: relative;
+  isolation: isolate;
+  background: #f0dfc1 !important;
+  --living-wash: #fff8e9;
+}
+/* This has no layout footprint, no hit target and no scrolling content. The
+   negative stacking level is contained by body:isolation, behind all cards. */
+body > .living-changan {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background: #f0dfc1;
+  isolation: isolate;
+}
+.living-changan__painting {
+  position: absolute;
+  inset: -3.5%;
+  background: url('./competition-art/living-changan.webp') center center / cover no-repeat;
+  transform: translate3d(0,0,0) scale(1.02);
+  transform-origin: 58% 40%;
+  animation: living-scroll 42s ease-in-out infinite alternate;
+  will-change: transform;
+}
+/* Keep the palace and mountains visible at the edges. The central veil is
+   diffuse, not a card or rectangular content panel; it keeps long text legible. */
+.living-changan__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(255,245,223,.05) 0%, rgba(255,249,233,.48) 11%, rgba(255,247,231,.76) 25%, rgba(255,248,234,.66) 50%, rgba(255,244,221,.20) 72%, rgba(255,238,211,.02) 100%),
+    linear-gradient(180deg,rgba(252,229,187,.08) 0%, transparent 44%, rgba(246,229,193,.12) 100%);
+}
+/* Low-contrast cloud layers move at distinct speeds. They are composited
+   behind the ivory reading veil; no JS / canvas / video decode is required. */
+.living-changan__mist {
+  position: absolute;
+  inset: -10% -20%;
+  opacity: .7;
+  background:
+    radial-gradient(ellipse 47% 9% at 24% 58%, rgba(255,249,230,.72), rgba(255,246,222,.22) 49%, transparent 75%),
+    radial-gradient(ellipse 41% 7% at 76% 37%, rgba(255,245,215,.52), transparent 76%),
+    radial-gradient(ellipse 44% 15% at 46% 77%, rgba(255,246,222,.58), transparent 70%);
+  animation: living-mist 31s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+.living-changan__light {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 26% 39% at 75% 20%, rgba(255,222,135,.30),rgba(255,224,144,.09) 49%, transparent 72%),
+    radial-gradient(ellipse 19% 24% at 13% 76%, rgba(255,224,177,.18), transparent 80%);
+  mix-blend-mode: screen;
+  animation: living-light 13s ease-in-out infinite alternate;
+}
+@keyframes living-scroll {
+  0% {transform: translate3d(-.65%,.2%,0) scale(1.015)}
+  100% {transform: translate3d(1.2%,-.75%,0) scale(1.065)}
+}
+@keyframes living-mist {
+  0% {transform: translate3d(-5%,1.5%,0);opacity:.55}
+  100% {transform: translate3d(8%,-2%,0);opacity:.86}
+}
+@keyframes living-light {from{opacity:.45}to{opacity:.94}}
+/* Deliberately scoped to only direct, main-site chapter sections. Earlier
+   section backgrounds can no longer paint solid paper over the scene. Nested
+   360-degree stages, games, detail dialogs, and journal pages stay unchanged. */
+body > main,
+body > main > #places,
+body > main > #food,
+body > main > #heritage,
+body > main > #itinerary,
+body > main > #practical,
+body > main > #passport,
+body > main > #saved,
+body > main > #360-viewer,
+body > main > .scroll-discovery {
+  background: transparent !important;
+}
+body > main > #home.hero {
+  background: transparent !important;
+}
+/* Original hero photography remains intact. The artwork is revealed to its
+   left (and behind it if the original image has not loaded). */
+body > main > #home.hero::before {background: none !important;}
+body > main > #home.hero::after {
+  background: linear-gradient(90deg,rgba(255,248,231,.66) 0%,rgba(255,247,230,.73) 24%,rgba(255,246,229,.9) 37%,rgba(255,246,229,.3) 60%,transparent 82%);
+}
+body > main > .intro-strip {
+  background: rgba(255,248,231,.88) !important;
+  border-color: rgba(162,114,60,.38);
+}
+/* Make headings look engraved on the luminous scroll without changing their
+   positions or adding panels. Main contents keep their existing opaque ivory. */
+body > main > .section > .wrap > .section-head h2,
+body > main > .section > .wrap > .v6-passport-intro h2,
+body > main > .scroll-discovery .scroll-heading h2 {
+  color: #702f23;
+  text-shadow: 0 1px 0 rgba(255,249,232,.92), 0 2px 20px rgba(255,247,226,.82);
+}
+body > main > .section > .wrap > .section-head .section-desc,
+body > main > .section > .wrap > .section-head .kicker,
+body > main > .scroll-discovery .scroll-heading p,
+body > main > .scroll-discovery .scroll-heading > span {
+  color: #4a3722;
+  text-shadow: 0 1px 5px #fff9eb,0 0 11px #fff9eb;
+}
+/* Mobile gets a calmer painted scene; the important gate remains in view. */
+@media (max-width: 720px) {
+  .living-changan__painting {background-position: 66% center;animation-duration:56s;}
+  .living-changan__veil {background:linear-gradient(90deg,rgba(255,246,225,.73),rgba(255,248,231,.82) 38%,rgba(255,246,226,.68));}
+  body > main > #home.hero::after {background:linear-gradient(180deg,transparent 14%,rgba(255,246,229,.2) 36%,rgba(255,247,230,.94) 48%,rgba(255,247,230,.61) 100%);}
+  .living-changan__mist {opacity:.5;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .living-changan__painting,.living-changan__mist,.living-changan__light {animation:none!important;will-change:auto;transform:none;}
+}
+@media print {
+  body > .living-changan {display:none;}
+  body {background:white!important;}
+}
+/* Preserve readable dark type for the existing text-only column introductions. */
+body > main > #food .food-aside > :is(h2,p,.kicker),
+body > main > #heritage .heritage-intro > :is(h2,p,.kicker),
+body > main > #passport .v6-passport-intro > :is(h2,p,.kicker),
+body > main > #places > .wrap > .section-head > .text-link {
+  color: #503524;
+  text-shadow: 0 1px 5px #fff8ec,0 0 12px #fff7e2;
+}

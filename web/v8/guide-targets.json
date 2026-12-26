@@ -1,0 +1,471 @@
+[
+  {
+    "id": 1,
+    "kind": "place",
+    "title": "秦始皇兵马俑博物馆",
+    "key": "terracotta",
+    "aliases": [
+      "兵马俑",
+      "秦俑",
+      "秦始皇帝陵博物院",
+      "秦始皇陵"
+    ],
+    "gallery": false
+  },
+  {
+    "id": 2,
+    "kind": "place",
+    "title": "西安城墙",
+    "key": "citywall",
+    "aliases": [
+      "西安城墙",
+      "永宁门"
+    ],
+    "gallery": true
+  },
+  {
+    "id": 3,
+    "kind": "place",
+    "title": "大雁塔 · 大慈恩寺",
+    "key": "wildgoose",
+    "aliases": [
+      "大雁塔",
+      "大慈恩寺"
+    ],
+    "gallery": true
+  },
+  {
+    "id": 4,
+    "kind": "place",
+    "title": "小雁塔 · 荐福寺",
+    "key": "smallWildgoose",
+    "aliases": [
+      "小雁塔",
+      "荐福寺",
+      "西安博物院"
+    ],
+    "gallery": true
+  },
+  {
+    "id": 5,
+    "kind": "place",
+    "title": "陕西历史博物馆",
+    "key": "museum",
+    "aliases": [
+      "陕西历史博物馆",
+      "陕历博"
+    ],
+    "gallery": false
+  },
+  {
+    "id": 6,
+    "kind": "place",
+    "title": "大唐芙蓉园",
+    "key": "tangparadise",
+    "aliases": [
+      "大唐芙蓉园"
+    ],
+    "gallery": true
+  },
+  {
+    "id": 7,
+    "kind": "place",
+    "title": "大唐不夜城",
+    "key": "grandTangEverbrightCity",
+    "aliases": [
+      "大唐不夜城"
+    ],
+    "gallery": false
+  },
+  {
+    "id": 8,
+    "kind": "place",
+    "title": "回民街",
+    "key": "muslimquarter",
+    "aliases": [
+      "回民街",
+      "回坊"
+    ],
+    "gallery": false
+  },
+  {
+    "id": 9,
+    "kind": "place",
+    "title": "西安钟楼",
+    "key": "bellTower",
+    "aliases": [
+      "西安钟楼",
+      "钟楼"
+    ],
+    "gallery": true
+  },
+  {
+    "id": 10,
+    "kind": "place",
+    "title": "西安鼓楼",
+    "key": "drumTower",
+    "aliases": [
+      "西安鼓楼",
+      "鼓楼"
+    ],
+    "gallery": false
+  },
+  {
+    "id": 11,
+    "kind": "place",
+    "title": "华清宫 · 骊山",
+    "key": "huaqingPalace",
+    "aliases": [
+      "华清宫",
+      "华清池",
+      "骊山"
+    ],
+    "gallery": false
+  },
+  {
+    "id": 12,
+    "kind": "place",
+    "title": "大明宫国家遗址公园",
+    "key": "damingPalace",
+    "aliases": [
+      "大明宫",
+      "丹凤门"
+    ],
+    "gallery": true
+  },
+  {
+    "id": 13,
+    "kind": "heritage",
+    "title": "秦腔",
+    "key": "qinqiang",
+    "aliases": [
+      "秦腔"
+    ]
+  },
+  {
+    "id": 14,
+    "kind": "heritage",
+    "title": "西安鼓乐",
+    "key": "drum",
+    "aliases": [
+      "西安鼓乐"
+    ]
+  },
+  {
+    "id": 15,
+    "kind": "heritage",
+    "title": "华州皮影戏",
+    "key": "shadow",
+    "aliases": [
+      "华州皮影戏",
+      "皮影戏",
+      "皮影"
+    ]
+  },
+  {
+    "id": 16,
+    "kind": "heritage",
+    "title": "华阴老腔",
+    "key": "laoqiang",
+    "aliases": [
+      "华阴老腔",
+      "老腔"
+    ]
+  },
+  {
+    "id": 17,
+    "kind": "heritage",
+    "title": "蓝田玉雕",
+    "key": "jade",
+    "aliases": [
+      "蓝田玉雕"
+    ]
+  },
+  {
+    "id": 18,
+    "kind": "heritage",
+    "title": "户县农民画（鄠邑农民画）",
+    "key": "huyi",
+    "aliases": [
+      "鄠邑农民画",
+      "户县农民画"
+    ]
+  },
+  {
+    "id": 19,
+    "kind": "heritage",
+    "title": "关中剪纸",
+    "key": "paper",
+    "aliases": [
+      "关中剪纸",
+      "剪纸"
+    ]
+  },
+  {
+    "id": 20,
+    "kind": "heritage",
+    "title": "凤翔泥塑",
+    "key": "clay",
+    "aliases": [
+      "凤翔泥塑"
+    ]
+  },
+  {
+    "id": 21,
+    "kind": "heritage",
+    "title": "花馍",
+    "key": "flower",
+    "aliases": [
+      "花馍"
+    ]
+  },
+  {
+    "id": 22,
+    "kind": "heritage",
+    "title": "秦腔盔帽",
+    "key": "crown",
+    "aliases": [
+      "秦腔盔帽"
+    ]
+  },
+  {
+    "id": 23,
+    "kind": "relic",
+    "title": "安邑郡调银饼",
+    "aliases": []
+  },
+  {
+    "id": 24,
+    "kind": "relic",
+    "title": "八棱鎏金金杯",
+    "aliases": [
+      "八棱金杯",
+      "八棱鎏金杯"
+    ]
+  },
+  {
+    "id": 25,
+    "kind": "relic",
+    "title": "白玉忍冬纹八曲长杯",
+    "aliases": [
+      "白玉八曲杯",
+      "白玉忍冬纹八曲杯"
+    ]
+  },
+  {
+    "id": 26,
+    "kind": "relic",
+    "title": "独孤信多面体煤精组印",
+    "aliases": [
+      "独孤信印",
+      "煤精组印"
+    ]
+  },
+  {
+    "id": 27,
+    "kind": "relic",
+    "title": "何家村窖藏金饼",
+    "aliases": []
+  },
+  {
+    "id": 28,
+    "kind": "relic",
+    "title": "何家村鎏金银方盒",
+    "aliases": []
+  },
+  {
+    "id": 29,
+    "kind": "relic",
+    "title": "鎏金海兽水波纹银碗",
+    "aliases": [
+      "海兽水波纹银碗"
+    ]
+  },
+  {
+    "id": 30,
+    "kind": "relic",
+    "title": "鎏金花鸟纹铜镜",
+    "aliases": []
+  },
+  {
+    "id": 31,
+    "kind": "relic",
+    "title": "鎏金蜻蜓兽首衔环铺首",
+    "aliases": []
+  },
+  {
+    "id": 32,
+    "kind": "relic",
+    "title": "鎏金双鱼纹银碗",
+    "aliases": []
+  },
+  {
+    "id": 33,
+    "kind": "relic",
+    "title": "鎏金舞马衔杯纹银壶",
+    "aliases": [
+      "舞马衔杯纹银壶",
+      "舞马银壶"
+    ]
+  },
+  {
+    "id": 34,
+    "kind": "relic",
+    "title": "鎏金鹦鹉纹提梁银罐",
+    "aliases": [
+      "鹦鹉纹提梁银罐"
+    ]
+  },
+  {
+    "id": 35,
+    "kind": "relic",
+    "title": "葡萄花鸟纹银香囊",
+    "aliases": [
+      "银香囊",
+      "葡萄花鸟纹香囊"
+    ]
+  },
+  {
+    "id": 36,
+    "kind": "relic",
+    "title": "秦藩王彩绘仪仗陶俑兵阵",
+    "aliases": []
+  },
+  {
+    "id": 37,
+    "kind": "relic",
+    "title": "三彩骆驼载乐俑",
+    "aliases": [
+      "三彩骆驼载乐俑",
+      "骆驼载乐俑"
+    ]
+  },
+  {
+    "id": 38,
+    "kind": "relic",
+    "title": "双鸾衔绶纹双鱼瓶",
+    "aliases": []
+  },
+  {
+    "id": 39,
+    "kind": "relic",
+    "title": "铁芯鎏金铜龙",
+    "aliases": []
+  },
+  {
+    "id": 40,
+    "kind": "relic",
+    "title": "镶金牛首玛瑙杯",
+    "aliases": []
+  },
+  {
+    "id": 41,
+    "kind": "relic",
+    "title": "镶金玉镯",
+    "aliases": []
+  },
+  {
+    "id": 42,
+    "kind": "relic",
+    "title": "耀州窑青釉提梁倒灌壶",
+    "aliases": [
+      "倒灌壶",
+      "青釉提梁倒灌壶"
+    ]
+  },
+  {
+    "id": 43,
+    "kind": "relic",
+    "title": "鸳鸯莲瓣纹金碗",
+    "aliases": [
+      "莲瓣纹金碗"
+    ]
+  },
+  {
+    "id": 44,
+    "kind": "food",
+    "title": "肉夹馍",
+    "aliases": []
+  },
+  {
+    "id": 45,
+    "kind": "food",
+    "title": "biangbiang面",
+    "aliases": [
+      "油泼biangbiang面",
+      "裤带面"
+    ]
+  },
+  {
+    "id": 46,
+    "kind": "food",
+    "title": "羊肉泡馍",
+    "aliases": []
+  },
+  {
+    "id": 47,
+    "kind": "food",
+    "title": "肉丸胡辣汤",
+    "aliases": []
+  },
+  {
+    "id": 48,
+    "kind": "food",
+    "title": "凉皮",
+    "aliases": []
+  },
+  {
+    "id": 49,
+    "kind": "food",
+    "title": "甑糕",
+    "aliases": []
+  },
+  {
+    "id": 50,
+    "kind": "food",
+    "title": "豆花泡馍",
+    "aliases": []
+  },
+  {
+    "id": 51,
+    "kind": "food",
+    "title": "擀面皮",
+    "aliases": []
+  },
+  {
+    "id": 52,
+    "kind": "food",
+    "title": "浆水鱼鱼",
+    "aliases": []
+  },
+  {
+    "id": 53,
+    "kind": "food",
+    "title": "麻辣干碗托",
+    "aliases": []
+  },
+  {
+    "id": 54,
+    "kind": "food",
+    "title": "岐山臊子面",
+    "aliases": []
+  },
+  {
+    "id": 55,
+    "kind": "food",
+    "title": "柿饼",
+    "aliases": []
+  },
+  {
+    "id": 56,
+    "kind": "food",
+    "title": "羊肉饸饹",
+    "aliases": []
+  },
+  {
+    "id": 57,
+    "kind": "food",
+    "title": "杨凌蘸水面",
+    "aliases": []
+  }
+]

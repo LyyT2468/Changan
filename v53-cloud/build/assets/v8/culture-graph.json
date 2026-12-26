@@ -1,0 +1,535 @@
+[
+  {
+    "id": "tang",
+    "title": "盛唐长安",
+    "description": "宫城、佛塔与丝路交流",
+    "center": "唐代都城",
+    "summary": "大明宫、大雁塔、小雁塔均是认识唐长安与丝绸之路的窗口。",
+    "sources": [
+      {
+        "id": "K066",
+        "title": "大明宫遗址 · 世界遗产",
+        "source_url": "https://whc.unesco.org/en/list/1442/maps/",
+        "source_name": "联合国教科文组织世界遗产中心 · 遗产点名录"
+      },
+      {
+        "id": "K067",
+        "title": "大雁塔 · 世界遗产",
+        "source_url": "https://whc.unesco.org/en/list/1442/maps/",
+        "source_name": "联合国教科文组织世界遗产中心 · 遗产点名录"
+      },
+      {
+        "id": "K068",
+        "title": "小雁塔 · 世界遗产",
+        "source_url": "https://whc.unesco.org/en/list/1442/maps/",
+        "source_name": "联合国教科文组织世界遗产中心 · 遗产点名录"
+      },
+      {
+        "id": "K069",
+        "title": "丝绸之路长安—天山廊道",
+        "source_url": "https://whc.unesco.org/en/list/1442/",
+        "source_name": "联合国教科文组织世界遗产中心"
+      }
+    ],
+    "nodes": [
+      {
+        "id": 12,
+        "title": "大明宫国家遗址公园",
+        "relation": "宫城遗址",
+        "summary": "唐代宫城，丹凤门是认识宫城布局的重要入口。",
+        "sources": [
+          {
+            "id": "K012",
+            "title": "大明宫国家遗址公园",
+            "source_url": "",
+            "source_name": ""
+          },
+          {
+            "id": "K066",
+            "title": "大明宫遗址 · 世界遗产",
+            "source_url": "https://whc.unesco.org/en/list/1442/maps/",
+            "source_name": "联合国教科文组织世界遗产中心 · 遗产点名录"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "大雁塔 · 大慈恩寺",
+        "relation": "译经与佛塔",
+        "summary": "大雁塔与玄奘译经故事相关，也是丝路世界遗产组成部分。",
+        "sources": [
+          {
+            "id": "K003",
+            "title": "大雁塔 · 大慈恩寺",
+            "source_url": "",
+            "source_name": ""
+          },
+          {
+            "id": "K067",
+            "title": "大雁塔 · 世界遗产",
+            "source_url": "https://whc.unesco.org/en/list/1442/maps/",
+            "source_name": "联合国教科文组织世界遗产中心 · 遗产点名录"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "小雁塔 · 荐福寺",
+        "relation": "唐代古塔",
+        "summary": "小雁塔坐落在荐福寺，与大雁塔共同见证长安历史。",
+        "sources": [
+          {
+            "id": "K004",
+            "title": "小雁塔 · 荐福寺",
+            "source_url": "",
+            "source_name": ""
+          },
+          {
+            "id": "K068",
+            "title": "小雁塔 · 世界遗产",
+            "source_url": "https://whc.unesco.org/en/list/1442/maps/",
+            "source_name": "联合国教科文组织世界遗产中心 · 遗产点名录"
+          }
+        ]
+      },
+      {
+        "id": 37,
+        "title": "三彩骆驼载乐俑",
+        "relation": "交流与乐舞",
+        "summary": "骆驼、乐舞人物和乐器呈现唐代文化交流。",
+        "sources": [
+          {
+            "id": "K037",
+            "title": "三彩骆驼载乐俑",
+            "source_url": "",
+            "source_name": ""
+          },
+          {
+            "id": "K069",
+            "title": "丝绸之路长安—天山廊道",
+            "source_url": "https://whc.unesco.org/en/list/1442/",
+            "source_name": "联合国教科文组织世界遗产中心"
+          }
+        ]
+      },
+      {
+        "id": 33,
+        "title": "鎏金舞马衔杯纹银壶",
+        "relation": "宫廷表演",
+        "summary": "银壶舞马衔杯纹样提供唐代宫廷表演与文化融合的线索。",
+        "sources": [
+          {
+            "id": "K033",
+            "title": "鎏金舞马衔杯纹银壶",
+            "source_url": "",
+            "source_name": ""
+          },
+          {
+            "id": "K063",
+            "title": "陕西历史博物馆馆藏 · 舞马衔杯纹银壶",
+            "source_url": "https://www.sxhm.com/collection.html",
+            "source_name": "陕西历史博物馆 · 馆藏精品"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qin",
+    "title": "大秦寻迹",
+    "description": "从陵寝制度理解秦代工艺",
+    "center": "秦始皇陵",
+    "summary": "秦始皇陵是世界遗产，陪葬坑体现陵寝制度与工艺。",
+    "sources": [
+      {
+        "id": "K064",
+        "title": "秦始皇陵 · 世界遗产",
+        "source_url": "https://whc.unesco.org/en/list/441",
+        "source_name": "联合国教科文组织世界遗产中心"
+      }
+    ],
+    "nodes": [
+      {
+        "id": 1,
+        "title": "秦始皇兵马俑博物馆",
+        "relation": "陵墓与陪葬坑",
+        "summary": "陶俑军阵、铠甲和神态能够帮助理解秦代工艺与军阵秩序。",
+        "sources": [
+          {
+            "id": "K001",
+            "title": "秦始皇兵马俑博物馆",
+            "source_url": "",
+            "source_name": ""
+          },
+          {
+            "id": "K064",
+            "title": "秦始皇陵 · 世界遗产",
+            "source_url": "https://whc.unesco.org/en/list/441",
+            "source_name": "联合国教科文组织世界遗产中心"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "title": "陕西历史博物馆",
+        "relation": "历史讲述",
+        "summary": "博物馆以时间脉络讲述陕西历史。它是独立的参观学习地点，并非秦陵组成部分。",
+        "sources": [
+          {
+            "id": "K005",
+            "title": "陕西历史博物馆",
+            "source_url": "",
+            "source_name": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "city",
+    "title": "城垣烟火",
+    "description": "看见老城的空间与日常",
+    "center": "西安古城",
+    "summary": "以城墙、钟鼓楼和古城街巷串联城市漫游。",
+    "sources": [
+      {
+        "id": "K002",
+        "title": "西安城墙",
+        "source_url": "",
+        "source_name": ""
+      },
+      {
+        "id": "K009",
+        "title": "西安钟楼",
+        "source_url": "",
+        "source_name": ""
+      },
+      {
+        "id": "K010",
+        "title": "西安鼓楼",
+        "source_url": "",
+        "source_name": ""
+      },
+      {
+        "id": "K008",
+        "title": "回民街",
+        "source_url": "",
+        "source_name": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": 2,
+        "title": "西安城墙",
+        "relation": "城市格局",
+        "summary": "城门、城楼与街巷构成理解城市轮廓的线索。",
+        "sources": [
+          {
+            "id": "K002",
+            "title": "西安城墙",
+            "source_url": "",
+            "source_name": ""
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "title": "西安钟楼",
+        "relation": "老城中心",
+        "summary": "钟楼位于老城中心，四条大街向外延伸。",
+        "sources": [
+          {
+            "id": "K009",
+            "title": "西安钟楼",
+            "source_url": "",
+            "source_name": ""
+          }
+        ]
+      },
+      {
+        "id": 10,
+        "title": "西安鼓楼",
+        "relation": "相望地标",
+        "summary": "鼓楼与钟楼相望，紧邻回坊街区。",
+        "sources": [
+          {
+            "id": "K010",
+            "title": "西安鼓楼",
+            "source_url": "",
+            "source_name": ""
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "title": "回民街",
+        "relation": "街巷生活",
+        "summary": "回坊街巷可以认识老城日常与饮食文化。",
+        "sources": [
+          {
+            "id": "K008",
+            "title": "回民街",
+            "source_url": "",
+            "source_name": ""
+          }
+        ]
+      },
+      {
+        "id": 46,
+        "title": "羊肉泡馍",
+        "relation": "地方饮食",
+        "summary": "泡馍是地方饮食体验线索，不是限定某座历史建筑的遗存。",
+        "sources": [
+          {
+            "id": "K046",
+            "title": "羊肉泡馍",
+            "source_url": "",
+            "source_name": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "craft",
+    "title": "非遗新声",
+    "description": "舞台、声音与手作传承",
+    "center": "关中非遗",
+    "summary": "在地方戏曲、音乐与工艺中，认识活态传承。",
+    "sources": [
+      {
+        "id": "K013",
+        "title": "秦腔",
+        "source_url": "",
+        "source_name": ""
+      },
+      {
+        "id": "K014",
+        "title": "西安鼓乐",
+        "source_url": "",
+        "source_name": ""
+      },
+      {
+        "id": "K015",
+        "title": "华州皮影戏",
+        "source_url": "",
+        "source_name": ""
+      },
+      {
+        "id": "K019",
+        "title": "关中剪纸",
+        "source_url": "",
+        "source_name": ""
+      }
+    ],
+    "nodes": [
+      {
+        "id": 13,
+        "title": "秦腔",
+        "relation": "梆子声腔",
+        "summary": "秦腔以梆子、板腔变化和唱腔见长，列入西安市国家级代表性项目名录。",
+        "sources": [
+          {
+            "id": "K013",
+            "title": "秦腔",
+            "source_url": "",
+            "source_name": ""
+          },
+          {
+            "id": "K058",
+            "title": "秦腔 · 官方名录",
+            "source_url": "https://www.xa.gov.cn/gk/wtly/ssml/6261100af8fd1c0bdc90f772.html",
+            "source_name": "西安市人民政府 · 非遗名录"
+          }
+        ]
+      },
+      {
+        "id": 22,
+        "title": "秦腔盔帽",
+        "relation": "戏曲行头",
+        "summary": "盔帽用形制、色彩表现人物身份和行当。",
+        "sources": [
+          {
+            "id": "K022",
+            "title": "秦腔盔帽",
+            "source_url": "",
+            "source_name": ""
+          }
+        ]
+      },
+      {
+        "id": 14,
+        "title": "西安鼓乐",
+        "relation": "合奏传统",
+        "summary": "西安鼓乐具有坐乐、行乐等演奏方式。",
+        "sources": [
+          {
+            "id": "K014",
+            "title": "西安鼓乐",
+            "source_url": "",
+            "source_name": ""
+          },
+          {
+            "id": "K059",
+            "title": "西安鼓乐 · 官方名录",
+            "source_url": "https://www.xa.gov.cn/gk/wtly/ssml/6261100af8fd1c0bdc90f772.html",
+            "source_name": "西安市人民政府 · 非遗名录"
+          }
+        ]
+      },
+      {
+        "id": 15,
+        "title": "华州皮影戏",
+        "relation": "灯影叙事",
+        "summary": "华州皮影以灯光、影偶呈现故事；中国皮影戏整体列入 UNESCO 非遗。",
+        "sources": [
+          {
+            "id": "K015",
+            "title": "华州皮影戏",
+            "source_url": "",
+            "source_name": ""
+          },
+          {
+            "id": "K070",
+            "title": "中国皮影戏 · 非遗名录",
+            "source_url": "https://ich.unesco.org/en/RL/chinese-shadow-puppetry-00421",
+            "source_name": "联合国教科文组织非物质文化遗产名录"
+          }
+        ]
+      },
+      {
+        "id": 19,
+        "title": "关中剪纸",
+        "relation": "纸上工艺",
+        "summary": "关中剪纸以留白和连线造型；中国剪纸整体列入 UNESCO 非遗。",
+        "sources": [
+          {
+            "id": "K019",
+            "title": "关中剪纸",
+            "source_url": "",
+            "source_name": ""
+          },
+          {
+            "id": "K071",
+            "title": "中国剪纸 · 非遗名录",
+            "source_url": "https://ich.unesco.org/en/RL/chinese-paper-cut-00219",
+            "source_name": "联合国教科文组织非物质文化遗产名录"
+          }
+        ]
+      },
+      {
+        "id": 20,
+        "title": "凤翔泥塑",
+        "relation": "吉祥塑形",
+        "summary": "凤翔泥塑用彩绘与夸张造型表现民俗意象。",
+        "sources": [
+          {
+            "id": "K020",
+            "title": "凤翔泥塑",
+            "source_url": "",
+            "source_name": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "treasure",
+    "title": "器物有灵",
+    "description": "从纹饰、材质与工艺读懂交流",
+    "center": "馆藏文化",
+    "summary": "以馆藏器物作为独立学习节点，通过造型与工艺阅读历史。",
+    "sources": [
+      {
+        "id": "K005",
+        "title": "陕西历史博物馆",
+        "source_url": "",
+        "source_name": ""
+      },
+      {
+        "id": "K063",
+        "title": "陕西历史博物馆馆藏 · 舞马衔杯纹银壶",
+        "source_url": "https://www.sxhm.com/collection.html",
+        "source_name": "陕西历史博物馆 · 馆藏精品"
+      }
+    ],
+    "nodes": [
+      {
+        "id": 24,
+        "title": "八棱鎏金金杯",
+        "relation": "几何造型",
+        "summary": "八棱形器身和鎏金装饰体现唐代器物的工艺细节。",
+        "sources": [
+          {
+            "id": "K024",
+            "title": "八棱鎏金金杯",
+            "source_url": "",
+            "source_name": ""
+          }
+        ]
+      },
+      {
+        "id": 27,
+        "title": "何家村窖藏金饼",
+        "relation": "窖藏出土",
+        "summary": "金饼与何家村窖藏金银器、钱币一同展示唐代财富保存线索。",
+        "sources": [
+          {
+            "id": "K027",
+            "title": "何家村窖藏金饼",
+            "source_url": "",
+            "source_name": ""
+          }
+        ]
+      },
+      {
+        "id": 33,
+        "title": "鎏金舞马衔杯纹银壶",
+        "relation": "舞马纹饰",
+        "summary": "银壶纹饰反映宫廷表演与多元文化交流。",
+        "sources": [
+          {
+            "id": "K033",
+            "title": "鎏金舞马衔杯纹银壶",
+            "source_url": "",
+            "source_name": ""
+          },
+          {
+            "id": "K063",
+            "title": "陕西历史博物馆馆藏 · 舞马衔杯纹银壶",
+            "source_url": "https://www.sxhm.com/collection.html",
+            "source_name": "陕西历史博物馆 · 馆藏精品"
+          }
+        ]
+      },
+      {
+        "id": 37,
+        "title": "三彩骆驼载乐俑",
+        "relation": "载乐形象",
+        "summary": "三彩骆驼载乐俑表现盛唐乐舞与交流。",
+        "sources": [
+          {
+            "id": "K037",
+            "title": "三彩骆驼载乐俑",
+            "source_url": "",
+            "source_name": ""
+          }
+        ]
+      },
+      {
+        "id": 42,
+        "title": "耀州窑青釉提梁倒灌壶",
+        "relation": "青瓷巧思",
+        "summary": "耀州窑青釉提梁倒灌壶体现宋代陶瓷造型与实用设计。",
+        "sources": [
+          {
+            "id": "K042",
+            "title": "耀州窑青釉提梁倒灌壶",
+            "source_url": "",
+            "source_name": ""
+          }
+        ]
+      }
+    ]
+  }
+]

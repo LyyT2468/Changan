@@ -1,0 +1,1 @@
+{"name":"changan","private":true,"type":"module","scripts":{"build":"vue-tsc --noEmit && vite build && vite build --mode hall && vite build --mode menu","dev":"vite"},"dependencies":{"@types/node":"22.20.8","pinia":"3.0.4","typescript":"5.9.3","vite":"7.3.8","vue":"3.5.48"},"devDependencies":{"@vitejs/plugin-vue":"6.1.2","vue-tsc":"3.4.5"}}
