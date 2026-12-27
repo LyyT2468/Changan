@@ -479,3 +479,64 @@ edit('v8/chapter-atmosphere.js',s=>{
 for(const n of fs.readdirSync(root).filter(n=>n.endsWith('.html')&&fs.existsSync(asset(n))))edit(n,s=>s.replace(/chapter-atmosphere\.js\?v=\d+/g,'chapter-atmosphere.js?v=5701').replace('src="/v8/audio/changan-serene-quickstart.mp3"','src="'+track+'"'))
 if(fs.existsSync(asset(track))&&!fs.existsSync(asset('_routes.json')))fs.writeFileSync(asset('_routes.json'),JSON.stringify({version:1,include:['/*'],exclude:[track,tower]}))
 edit('_worker.js',s=>s.replace('version:56,AI:',"version:57,AI:"))
+
+// V58: build a finite, verified local gallery manifest; no runtime discovery queue.
+const crypto58=require('node:crypto'), cp58=require('node:child_process');
+const previewDir=asset('v58-gallery');fs.mkdirSync(previewDir,{recursive:true});
+const manifest58={}, hashes58=new Map();
+const fallback58=JSON.parse(read(asset('v8/photo-manifest.js')).split('export const fallbackPhotos=')[1].trim().replace(/;$/,''));
+const landing58={2:['wall.webp'],3:['dayanta-57.jpg','pagoda.webp'],9:['bell.webp'],12:['danfeng-night.webp']};
+function add58(id,rel){
+ rel=rel.replaceAll('\\','/');const src=asset(rel), local=path.resolve('web',rel);
+ const file=fs.existsSync(src)?src:fs.existsSync(local)?local:null;
+ if(!file||!fs.statSync(file).isFile())return;
+ const data=fs.readFileSync(file), hash=crypto58.createHash('sha256').update(data).digest('hex').slice(0,24);
+ if(manifest58[id].some(p=>p.hash===hash))return;
+ let url=hashes58.get(hash);
+ if(!url){
+  const out=path.join(previewDir,hash+'.webp');
+  const py=cp58.spawnSync('python3',['-c','from PIL import Image,ImageOps; import sys; im=ImageOps.exif_transpose(Image.open(sys.argv[1])); im.thumbnail((1200,1200)); im.convert("RGB").save(sys.argv[2],"WEBP",quality=80)',file,out],{timeout:15000});
+  if(py.status!==0){for(const cmd of ['magick','convert']){const r=cp58.spawnSync(cmd,[file,'-auto-orient','-resize','1200x1200>','-quality','80',out],{timeout:15000});if(r.status===0)break;}}
+  if(fs.existsSync(out)&&fs.statSync(out).size>0)url='/v58-gallery/'+hash+'.webp';
+  else if(data.length<25*1024*1024){const ext=path.extname(rel).toLowerCase();fs.writeFileSync(path.join(previewDir,hash+ext),data);url='/v58-gallery/'+hash+ext;}
+  else {console.warn('V58 skipped oversized image without converter:',rel);return;}
+  hashes58.set(hash,url);
+ }
+ manifest58[id].push({hash,url});
+}
+for(const [id,name] of Object.entries(folders)){
+ manifest58[id]=[];
+ const rel='传智杯图片收集/建筑/'+name;
+ for(const base of [root,path.resolve('web')]){
+  const folder=path.join(base,rel);if(!fs.existsSync(folder))continue;
+  for(const f of fs.readdirSync(folder,{recursive:true}).filter(f=>/\.(png|jpe?g|webp|avif)$/i.test(f)).sort())add58(id,rel+'/'+f);
+ }
+ for(const f of fallback58[id]||[])add58(id,path.posix.normalize('v8/'+f));
+ for(const f of landing58[id]||[])add58(id,'v8/landing-photos/'+f);
+ console.log('V58 gallery',name,manifest58[id].length,'local photos');
+}
+edit('v8/photo-gallery.js',s=>{
+ const start=s.indexOf(' const queue=[];'),end=s.indexOf(' root.tabIndex=0;',start);
+ if(start<0||end<0)throw Error('V58 gallery source mismatch');
+ const replacement=` const gallery58=${JSON.stringify(Object.fromEntries(Object.entries(manifest58).map(([id,rows])=>[id,rows.map(r=>r.url)])))};
+ const requests=new Set(),failed=new Set();let queue=[],running=0;
+ const retry=button('重试照片',()=>{for(const url of failed)queue.push(url);failed.clear();pending=queue.length+running;pump();setStatus()});bar.append(retry);
+ function pump(){if(closed)return;while(running<5&&queue.length)load(queue.shift());}
+ function load(url){
+  running++;const img=element('img','mc-ring-photo');img.alt=title+' 实拍照片';img.decoding='async';img.draggable=false;
+  const card=element('div','mc-ring-card');card.append(img);let settled=false;
+  const cancel=()=>{img.onload=img.onerror=null;clearTimeout(timer);img.removeAttribute('src')};requests.add(cancel);
+  function finish(ok){if(settled||closed)return;settled=true;clearTimeout(timer);requests.delete(cancel);img.onload=img.onerror=null;running--;pending--;if(ok){photos.push(url);items.push(card);track.append(card);loaded++;paint();schedule()}else{img.removeAttribute('src');failed.add(url)}pump();setStatus();}
+  const timer=setTimeout(()=>finish(false),10000);img.onload=()=>finish(true);img.onerror=()=>finish(false);img.src=url;
+  if(img.complete&&img.naturalWidth)finish(true);
+ }
+ queue=[...new Set(gallery58[id]||[])];if(!queue.length&&realPhoto(primary))queue.push(primary);pending=queue.length;pump();
+`;
+ return (s.slice(0,start)+replacement+s.slice(end)).replace("gesture?.unmount();closed=true;controller.abort();clearTimeout(timer);","gesture?.unmount();closed=true;queue=[];for(const cancel of requests)cancel();requests.clear();").replace("(pending?' · 正在补充':'')","(pending?' · 加载 '+pending+' 张':failed.size?' · '+failed.size+' 张可重试':'')").replace('live?.(photos.length,pending)','retry.hidden=!failed.size;live?.(photos.length,pending)').replace("'未找到可读取的原照片。请将原“传智杯图片收集”放回 web 文件夹。'","'暂无可读取照片，可重试或补齐原始素材。'");
+});
+// Static thumbnails bypass the worker; keep existing AI and database routing intact.
+const routes58=asset('_routes.json');
+if(fs.existsSync(routes58)){const r=JSON.parse(read(routes58));r.exclude=[...new Set([...(r.exclude||[]),'/v58-gallery/*'])];fs.writeFileSync(routes58,JSON.stringify(r));}
+else fs.writeFileSync(routes58,JSON.stringify({version:1,include:['/*'],exclude:['/v58-gallery/*']}));
+for(const n of ['v8/main-cloud.js','v8/photo-ring.html','v8/bridge.js',...fs.readdirSync(root).filter(n=>n.endsWith('.html'))])if(fs.existsSync(asset(n)))edit(n,s=>s.replace(/(photo-gallery\.js|main-cloud\.js)\?v=\d+/g,'$1?v=5801'));
+edit('_worker.js',s=>s.replace('version:57,AI:','version:58,AI:'));
